@@ -67,10 +67,7 @@ const markup = (title: string, pubDate: string) => html`<div
 
 export async function GET({ params: { slug } }: APIContext) {
 	if (!slug) {
-		return {
-			status: 400,
-			body: "Missing slug",
-		};
+		return new Response("Missing slug", { status: 400 });
 	}
 	const post = await getEntry("post", slug);
 	const title = post?.data.title ?? siteConfig.title;
@@ -79,14 +76,13 @@ export async function GET({ params: { slug } }: APIContext) {
 		month: "long",
 	});
 	const svg = await satori(
-		markup(title, postDate) as React.ReactNode,
+		markup(title, postDate) as unknown as Parameters<typeof satori>[0],
 		ogOptions,
 	);
 	const png = new Resvg(svg).render().asPng();
-	return {
-		body: png,
-		encoding: "binary",
-	};
+	return new Response(new Uint8Array(png), {
+		headers: { "Content-Type": "image/png" },
+	});
 }
 
 export const getStaticPaths = (async () => {
