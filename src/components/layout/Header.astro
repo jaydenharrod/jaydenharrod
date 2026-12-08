@@ -46,7 +46,7 @@ const url = new URL(Astro.request.url);
           href={link.path}
           class="px-8 py-4 sm:mt-2 leading-none text-neutral-500 dark:text-neutral-400 no-underline hover:text-neutral-500 dark:hover:text-neutral-300 sm:px-4 sm:py-0"
           aria-current={url.pathname === link.path ? "page" : false}
-          rel="prefetch"
+          data-astro-prefetch
         >
           {link.title}
         </a>

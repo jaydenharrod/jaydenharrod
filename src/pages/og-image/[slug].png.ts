@@ -1,5 +1,5 @@
 import type { APIContext, GetStaticPaths } from "astro";
-import { getCollection, getEntry, getEntryBySlug } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import satori, { type SatoriOptions } from "satori";
@@ -65,7 +65,7 @@ const markup = (title: string, pubDate: string) => html`<div
 	</div>
 </div>`;
 
-export async function get({ params: { slug } }: APIContext) {
+export async function GET({ params: { slug } }: APIContext) {
 	if (!slug) {
 		return {
 			status: 400,
@@ -93,5 +93,5 @@ export const getStaticPaths = (async () => {
 	const posts = await getCollection("post");
 	return posts
 		.filter(({ data }) => !data.ogImage)
-		.map(({ slug }) => ({ params: { slug } }));
+		.map(({ id }) => ({ params: { slug: id } }));
 }) satisfies GetStaticPaths;

@@ -9,11 +9,11 @@
         button.addEventListener("click", (e) => {
           if (e.currentTarget instanceof HTMLButtonElement) {
             // isPressed === dark mode current on
-            let isPressed =
+            const isPressed =
               e.currentTarget.getAttribute("aria-pressed") === "true";
 
             // invert isPressed
-            let themeChangeEvent = new CustomEvent("theme-change", {
+            const themeChangeEvent = new CustomEvent("theme-change", {
               detail: {
                 theme: isPressed ? "light" : "dark",
               },

@@ -1,8 +1,6 @@
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
-import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
-import prefetch from "@astrojs/prefetch";
 import remarkUnwrapImages from "remark-unwrap-images";
 import type { RemarkPlugins } from "astro";
 
@@ -19,12 +17,9 @@ export default defineConfig({
   },
   integrations: [
     mdx({}),
-    tailwind({
-      applyBaseStyles: false,
-    }),
     sitemap(),
-    prefetch(),
   ],
+  prefetch: true,
   compressHTML: true,
   vite: {
     optimizeDeps: {

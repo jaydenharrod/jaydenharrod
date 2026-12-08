@@ -16,7 +16,7 @@ const postDate = getFormattedDate(date);
 
 <time datetime={datetime} class="min-w-[120px] text-gray-500">{postDate}</time>
 <Element>
-	<a href={`/blog/${post.slug}/`} class="cactus-link" rel="prefetch">
+	<a href={`/blog/${post.id}/`} class="cactus-link" data-astro-prefetch>
 		{post.data.title}
 	</a>
 </Element>
