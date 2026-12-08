@@ -8,6 +8,7 @@ import covidenceLogo from "../../public/covidence-logo.png";
 import digivizerLogo from "../../public/digivizer-logo.png";
 import allieLogo from "../../public/allie-logo.png";
 import stuartProfile from "../../public/stuart.avif";
+import benProfile from "../../public/ben.png";
 
 const logos = [
 	{ src: hipagesLogo.src, alt: "hipages", invert: true },
@@ -20,41 +21,48 @@ const logos = [
 
 const testimonials = [
 	{
+		text: "Jayden took over our entire platform from a five-person agency and ran it on his own. Within about six months, ARR had doubled. He didn't just ship features. He set up a customer feedback loop that told us what to build next, and he turned our accounting and practice management integrations into something clients could rely on. He's the person I'd want in the room for any technical decision that touches the business.",
+		image: benProfile,
+		name: "Ben Lynch",
+		title: "CEO, Clinic Mastery",
+	},
+	{
 		text: "Jayden stepped in to run an independent audit of growthbox's product and engineering practice for one of our clients. In a single call he absorbed the context, within days we received a razor-sharp report that spanned everything from front-end usability to infrastructure resilience and development workflow. What impressed me most was the breadth of his insight and the clarity of his recommendations. Jayden can toggle effortlessly between strategic business outcomes and deep technical detail, translating complex findings into plain-English actions the whole team can rally behind.",
 		image: stuartProfile,
 		name: "Stuart Wan",
-		title: "Founder, Growthbox",
+		title: "CEO, GrowthBox",
 	},
 ];
 
-const calendarLink = "https://calendar.app.google/vztyBAcNPxT1toUS8";
+const calendarLink = "https://calendar.app.google/vpoAvYhRQRVANWyd9";
 ---
 
 <PageLayout
   meta={{
     title: "Home",
     description:
-      "Collaborative sprints that turn your business into a machine that runs without you.",
+      "Fractional CTO for Aussie HealthTech: the audit, the takeover, the fix, and the hand-off.",
   }}
 >
   <section id="hero" class="text-center">
     <h1
       class="text-4xl sm:text-5xl font-extrabold text-neutral-800 dark:text-neutral-400 py-6"
     >
-      I solve million dollar technology problems
+      Fractional CTO for<br />
+      <span class="whitespace-nowrap">Aussie HealthTech</span>
     </h1>
     <p
       class="max-w-lg mx-auto text-lg text-neutral-600 dark:text-neutral-400 mb-8"
     >
-      Double your revenue without doubling your headcount — using the same
-      systems I used to grow from $0 to $50M ARR.
+      Get control of your technology: hands-on engineering leadership for
+      HealthTech CEOs and executives.
     </p>
 
     <a
       href={calendarLink}
       class="inline-block rounded-md px-6 py-3 font-semibold border border-neutral-300 dark:border-neutral-500 text-neutral-700 dark:text-neutral-400 bg-white dark:bg-neutral-800 hover:underline mb-12"
     >
-      Book An Intro Chat
+      Book a coffee chat
     </a>
 
     <section id="positioning" class="px-0 sm:px-6 mt-12">
@@ -67,10 +75,10 @@ const calendarLink = "https://calendar.app.google/vztyBAcNPxT1toUS8";
           alt="Profile"
         />
         <p class="text-md max-w-md opacity-80 pb-12">
-          I help ambitious founder-led businesses who’ve nailed their
-          product-market fit but are stuck in operational bottlenecks. Together,
-          we install systems, automation, and processes so you can double
-          revenue without doubling headcount.
+          I work with founders and executives of large, multi-site health care
+          businesses (allied health, hospitals, dentistry, vets, aged care) who
+          are experimenting with AI and vibe coding but want a professional in
+          the room. I work out where bespoke software will leverage you most.
         </p>
       </div>
     </section>
@@ -120,10 +128,11 @@ const calendarLink = "https://calendar.app.google/vztyBAcNPxT1toUS8";
 
   <section id="pain" class="max-w-4xl mx-auto px-4 py-6 text-center">
     <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-6">
-      Work smarter not harder.
+      Transform your systems and workflows
     </h2>
     <p class="text-lg text-neutral-600 dark:text-neutral-400 mb-8">
-      Remove the constraints that keep you stuck in firefighting mode.
+      Gain a competitive edge in your clinic network, platform, or practice
+      with software built around how you actually operate.
     </p>
   </section>
 
@@ -132,23 +141,28 @@ const calendarLink = "https://calendar.app.google/vztyBAcNPxT1toUS8";
     class="max-w-4xl mx-auto px-4 py-6 text-center rounded-lg bg-neutral-100 border-2 dark:border-neutral-800 dark:bg-neutral-900"
   >
     <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-6">
-      Imagine your business as a machine:
+      Your partnered technology team
     </h2>
     <ul class="space-y-4 text-neutral-600 dark:text-neutral-400">
       <li class="flex justify-center gap-2">
-        Sales, delivery, and admin run without constant oversight.
+        Bespoke software aimed where it gives you the most leverage.
       </li>
       <li class="flex justify-center gap-2">
-        Processes are documented, automated, and predictable.
+        A fractional CTO leading an outsourced delivery team.
       </li>
       <li class="flex justify-center gap-2">
-        You finally have the freedom to focus on growth — or take a week off.
+        A deep understanding of clinician and practitioner workflows and needs.
+      </li>
+      <li class="flex justify-center gap-2">
+        Integrations that work: Cliniko, Splose, Nookal, Halaxy, Xero, MYOB,
+        and QuickBooks.
       </li>
     </ul>
     <p
       class="text-lg font-semibold text-neutral-700 dark:text-neutral-400 mt-8"
     >
-      This is what "scale without chaos" looks like.
+      Access to commercially minded, security-focused, HealthTech-experienced
+      software engineering talent without the long-term commitments.
     </p>
   </section>
 
@@ -156,10 +170,6 @@ const calendarLink = "https://calendar.app.google/vztyBAcNPxT1toUS8";
     <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-6">
       The Method
     </h2>
-    <p class="text-lg text-neutral-600 dark:text-neutral-400 mb-8">
-      I don't sell theory. <br />I've been in your shoes.
-    </p>
-
     <div class="grid md:grid-cols-3 gap-8 mt-12">
       <div
         class="p-6 rounded-lg border bg-white dark:bg-black border-neutral-200 dark:border-neutral-800"
@@ -167,10 +177,10 @@ const calendarLink = "https://calendar.app.google/vztyBAcNPxT1toUS8";
         <h3
           class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
         >
-          Onboarding Sprint
+          1. Coffee chat
         </h3>
         <p class="text-neutral-600 dark:text-neutral-400">
-          Deep dive into your systems, people, and bottlenecks.
+          Learn about you, your goals, and your business.
         </p>
       </div>
       <div
@@ -179,10 +189,10 @@ const calendarLink = "https://calendar.app.google/vztyBAcNPxT1toUS8";
         <h3
           class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
         >
-          Implementation Sprint
+          2. Value audit
         </h3>
         <p class="text-neutral-600 dark:text-neutral-400">
-          Build high-leverage processes and automations.
+          Discover where high-leverage opportunities exist.
         </p>
       </div>
       <div
@@ -191,10 +201,10 @@ const calendarLink = "https://calendar.app.google/vztyBAcNPxT1toUS8";
         <h3
           class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
         >
-          Utilise As Required
+          3. Engage
         </h3>
         <p class="text-neutral-600 dark:text-neutral-400">
-          Re-engage as required when new bottlenecks arise.
+          Short-term sprints based on outcomes and outputs.
         </p>
       </div>
     </div>
@@ -204,125 +214,82 @@ const calendarLink = "https://calendar.app.google/vztyBAcNPxT1toUS8";
     id="who-its-for"
     class="max-w-4xl mx-auto px-4 py-20 text-center rounded-lg"
   >
-    <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-8">
+    <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-16">
       Who This Is For
     </h2>
 
-    <p
-      class="text-lg text-neutral-600 dark:text-neutral-400 mb-16 max-w-2xl mx-auto"
-    >
-      My systems work best for businesses at a specific stage. <br />
-      Here's how to know if we're the right fit:
-    </p>
-
-    <div class="grid md:grid-cols-2 gap-12">
+    <div class="grid md:grid-cols-3 gap-8">
       <div
         class="bg-white dark:bg-black p-8 rounded-xl border border-neutral-200 dark:border-neutral-800"
       >
         <h3
-          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-8 flex items-center justify-center gap-2"
+          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
         >
-          <svg
-            class="w-6 h-6 text-green-500"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-          </svg>
-          Perfect If:
+          Allied Health
         </h3>
-        <ul class="space-y-6 text-neutral-600 dark:text-neutral-400">
-          <li class="flex items-center gap-3">
-            <span
-              class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 dark:bg-green-900 flex items-center justify-center"
-            >
-              <span class="w-2 h-2 bg-green-500 rounded-full"></span>
-            </span>
-            <span class="text-left"
-              >Run a founder-led business between $500K and $5M in revenue</span
-            >
-          </li>
-          <li class="flex items-center gap-3">
-            <span
-              class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 dark:bg-green-900 flex items-center justify-center"
-            >
-              <span class="w-2 h-2 bg-green-500 rounded-full"></span>
-            </span>
-            <span class="text-left"
-              >Have product-market fit but can't scale without breaking things</span
-            >
-          </li>
-          <li class="flex items-center gap-3">
-            <span
-              class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 dark:bg-green-900 flex items-center justify-center"
-            >
-              <span class="w-2 h-2 bg-green-500 rounded-full"></span>
-            </span>
-            <span class="text-left"
-              >Value leverage, clarity, and efficiency over adding headcount</span
-            >
-          </li>
-        </ul>
+        <p class="text-neutral-600 dark:text-neutral-400">
+          Multi-clinic physio, psychology, OT and allied health groups, often running on Cliniko, Splose, Nookal or Halaxy.
+        </p>
       </div>
-
       <div
         class="bg-white dark:bg-black p-8 rounded-xl border border-neutral-200 dark:border-neutral-800"
       >
         <h3
-          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-8 flex items-center justify-center gap-2"
+          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
         >
-          <svg
-            class="w-6 h-6 text-red-500"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
-            ></path>
-          </svg>
-          Not A Fit:
+          Hospitals
         </h3>
-        <ul class="space-y-6 text-neutral-600 dark:text-neutral-400">
-          <li class="flex items-center gap-3">
-            <span
-              class="flex-shrink-0 w-8 h-8 rounded-full bg-red-100 dark:bg-red-900 flex items-center justify-center"
-            >
-              <span class="w-2 h-2 bg-red-500 rounded-full"></span>
-            </span>
-            <span class="text-left"
-              >Still testing product-market fit or haven't validated your offer</span
-            >
-          </li>
-          <li class="flex items-center gap-3">
-            <span
-              class="flex-shrink-0 w-8 h-8 rounded-full bg-red-100 dark:bg-red-900 flex items-center justify-center"
-            >
-              <span class="w-2 h-2 bg-red-500 rounded-full"></span>
-            </span>
-            <span class="text-left"
-              >Looking for a quick fix without committing to systematic change</span
-            >
-          </li>
-          <li class="flex items-center gap-3">
-            <span
-              class="flex-shrink-0 w-8 h-8 rounded-full bg-red-100 dark:bg-red-900 flex items-center justify-center"
-            >
-              <span class="w-2 h-2 bg-red-500 rounded-full"></span>
-            </span>
-            <span class="text-left"
-              >Not ready to invest in long-term operational excellence</span
-            >
-          </li>
-        </ul>
+        <p class="text-neutral-600 dark:text-neutral-400">
+          Hospital groups with complex operations spread across multiple sites.
+        </p>
+      </div>
+      <div
+        class="bg-white dark:bg-black p-8 rounded-xl border border-neutral-200 dark:border-neutral-800"
+      >
+        <h3
+          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
+        >
+          Dentistry
+        </h3>
+        <p class="text-neutral-600 dark:text-neutral-400">
+          Dental groups with multiple practices and growing operational overhead.
+        </p>
+      </div>
+      <div
+        class="bg-white dark:bg-black p-8 rounded-xl border border-neutral-200 dark:border-neutral-800"
+      >
+        <h3
+          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
+        >
+          Veterinary
+        </h3>
+        <p class="text-neutral-600 dark:text-neutral-400">
+          Vet groups scaling across locations, with the same workflow pressures as human health.
+        </p>
+      </div>
+      <div
+        class="bg-white dark:bg-black p-8 rounded-xl border border-neutral-200 dark:border-neutral-800"
+      >
+        <h3
+          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
+        >
+          Aged Care
+        </h3>
+        <p class="text-neutral-600 dark:text-neutral-400">
+          Providers running multiple facilities with heavy compliance and workflow demands.
+        </p>
+      </div>
+      <div
+        class="bg-white dark:bg-black p-8 rounded-xl border border-neutral-200 dark:border-neutral-800"
+      >
+        <h3
+          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
+        >
+          The Common Thread
+        </h3>
+        <p class="text-neutral-600 dark:text-neutral-400">
+          Multiple locations, 50+ staff, and $50M+ in revenue.
+        </p>
       </div>
     </div>
   </section>
@@ -334,15 +301,43 @@ const calendarLink = "https://calendar.app.google/vztyBAcNPxT1toUS8";
       What Others Say
     </h2>
 
-    <div class="grid md:grid-cols-1 gap-12">
+    <div
+      data-carousel
+      class="relative"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Testimonials"
+    >
+      <div
+        data-carousel-track
+        class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
       {
-        testimonials.map((testimonial) => (
-          <div class="flex flex-col items-center text-center">
-            <img
-              src={testimonial.image.src}
-              alt={testimonial.name}
-              class="w-24 h-24 rounded-full mb-4 object-cover dark:hover:grayscale-0 dark:grayscale "
-            />
+        testimonials.map((testimonial, i) => (
+          <div
+            data-carousel-slide
+            class="flex flex-col items-center text-center w-full shrink-0 snap-center px-4 sm:px-16"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${testimonials.length}`}
+          >
+            {testimonial.image ? (
+              <img
+                src={testimonial.image.src}
+                alt={testimonial.name}
+                class="w-24 h-24 rounded-full mb-4 object-cover dark:hover:grayscale-0 dark:grayscale "
+              />
+            ) : (
+              <div
+                class="w-24 h-24 rounded-full mb-4 flex items-center justify-center text-2xl font-semibold bg-neutral-200 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400"
+                aria-hidden="true"
+              >
+                {testimonial.name
+                  .split(" ")
+                  .map((n) => n[0])
+                  .join("")}
+              </div>
+            )}
             <blockquote class="text-neutral-600 dark:text-neutral-400 mb-4">
               {testimonial.text}
             </blockquote>
@@ -357,25 +352,100 @@ const calendarLink = "https://calendar.app.google/vztyBAcNPxT1toUS8";
           </div>
         ))
       }
+      </div>
+
+      <button
+        type="button"
+        data-carousel-prev
+        aria-label="Previous testimonial"
+        class="hidden sm:flex absolute left-0 top-12 h-10 w-10 items-center justify-center rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        data-carousel-next
+        aria-label="Next testimonial"
+        class="hidden sm:flex absolute right-0 top-12 h-10 w-10 items-center justify-center rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+      >
+        ›
+      </button>
+
+      <div class="mt-8 flex justify-center gap-2">
+        {
+          testimonials.map((testimonial, i) => (
+            <button
+              type="button"
+              data-carousel-dot
+              aria-label={`Show testimonial from ${testimonial.name}`}
+              class="h-2.5 w-2.5 rounded-full bg-neutral-300 dark:bg-neutral-700 aria-[current=true]:bg-neutral-700 dark:aria-[current=true]:bg-neutral-300"
+              aria-current={i === 0 ? "true" : "false"}
+            />
+          ))
+        }
+      </div>
     </div>
   </section>
 
   <section id="cta" class="max-w-4xl mx-auto px-4 py-48 text-center">
     <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-6">
-      Ready to turn your business into a machine?
+      Ready to make technology<br />
+      <span class="whitespace-nowrap">your competitive edge?</span>
     </h2>
     <p class="text-lg text-neutral-600 dark:text-neutral-400 mb-8">
-      Let's start with an Onboarding Sprint and find your fastest path to scale.
+      All discussions are free until we agree on the best plan for you.
     </p>
 
     <a
       href={calendarLink}
       class="inline-block rounded-md px-8 py-4 font-semibold border border-neutral-300 dark:border-neutral-500 text-neutral-700 dark:text-neutral-400 bg-white dark:bg-neutral-800 hover:underline mb-4"
     >
-      Book Your Sprint
+      Book a coffee chat
     </a>
     <p class="text-sm text-neutral-500 dark:text-neutral-500">
       Limited Avaliability.
     </p>
   </section>
 </PageLayout>
+
+<script>
+  function initCarousels() {
+    document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((root) => {
+      const track = root.querySelector<HTMLElement>("[data-carousel-track]");
+      const slides = Array.from(
+        root.querySelectorAll<HTMLElement>("[data-carousel-slide]"),
+      );
+      const dots = Array.from(
+        root.querySelectorAll<HTMLElement>("[data-carousel-dot]"),
+      );
+      if (!track || slides.length === 0) return;
+
+      const current = () => Math.round(track.scrollLeft / track.clientWidth);
+      const goTo = (i: number) => {
+        const n = (i + slides.length) % slides.length;
+        track.scrollTo({ left: n * track.clientWidth, behavior: "smooth" });
+      };
+
+      root
+        .querySelector("[data-carousel-prev]")
+        ?.addEventListener("click", () => goTo(current() - 1));
+      root
+        .querySelector("[data-carousel-next]")
+        ?.addEventListener("click", () => goTo(current() + 1));
+      dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+
+      track.addEventListener(
+        "scroll",
+        () => {
+          const c = current();
+          dots.forEach((d, i) =>
+            d.setAttribute("aria-current", String(i === c)),
+          );
+        },
+        { passive: true },
+      );
+    });
+  }
+
+  document.addEventListener("astro:page-load", initCarousels);
+</script>
