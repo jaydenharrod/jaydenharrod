@@ -31,13 +31,13 @@ const url = new URL(Astro.request.url);
 
 <header
   id="main-header"
-  class="group relative mt-0 sm:mt-6 mb-6 sm:mb-14 md:-mx-6 pl-4 pr-6 flex items-center justify-between bg-white/75 dark:bg-neutral-900/75 pb-3 sm:rounded-xl rounded-none border border-gray-200 dark:border-neutral-800 shadow-sm"
+  class="group relative mt-0 sm:mt-6 mb-6 sm:mb-14 md:-mx-6 pl-4 pr-6 flex items-center justify-between bg-white/75 dark:bg-neutral-900/75 pt-2 pb-5 sm:rounded-xl rounded-none border border-b-2 border-gray-200 border-b-neutral-300 dark:border-neutral-800 dark:border-b-neutral-950 shadow-[0_10px_20px_-6px_rgba(0,0,0,0.12),0_2px_4px_rgba(0,0,0,0.05)] dark:shadow-[0_12px_24px_-6px_rgba(0,0,0,0.45),0_2px_4px_rgba(0,0,0,0.25)]"
   transition:persist
 >
   <ThemeToggle />
   <nav
     id="navigation-menu"
-    class="absolute -inset-x-4 top-[60px] hidden sm:border-b-0 border-b-2 dark:border-b-0 flex-col items-start gap-y-4 bg-[--theme-menu-bg] py-4 text-xl backdrop-blur group-[.menu-open]:z-50 group-[.menu-open]:flex sm:static sm:z-auto sm:ml-4 sm:mt-1 sm:flex sm:flex-row sm:items-center sm:items-baseline sm:bg-transparent sm:py-0 sm:text-base sm:text-inherit sm:shadow-none sm:backdrop-blur-none"
+    class="absolute -inset-x-4 top-[76px] hidden sm:border-b-0 border-b-2 dark:border-b-0 flex-col items-start gap-y-4 bg-[--theme-menu-bg] py-4 text-xl backdrop-blur group-[.menu-open]:z-50 group-[.menu-open]:flex sm:static sm:z-auto sm:ml-4 sm:mt-1 sm:flex sm:flex-row sm:items-center sm:items-baseline sm:bg-transparent sm:py-0 sm:text-base sm:text-inherit sm:shadow-none sm:backdrop-blur-none"
     aria-label="Main menu"
   >
     {

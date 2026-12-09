@@ -1,5 +1,6 @@
 ---
 import PageLayout from "@/layouts/Base";
+import { accents } from "../utils/accents";
 import profile from "../../public/profile.png";
 import camplifyLogo from "../../public/chl-logo.png";
 import betmakersLogo from "../../public/betmakers-logo.png";
@@ -34,6 +35,52 @@ const testimonials = [
 	},
 ];
 
+const withAccent = (
+	cards: { emoji: string; title: string; body: string }[],
+	accent: (typeof accents)[keyof typeof accents],
+) => cards.map((card) => ({ ...card, accent }));
+
+const whoCards = withAccent([
+	{ emoji: "🩺", title: "Allied Health", body: "Multi-clinic groups often run on tools like Cliniko, Splose, Nookal and Halaxy." },
+	{ emoji: "🏥", title: "Hospitals", body: "Hospital groups run complex operations across multiple sites." },
+	{ emoji: "🦷", title: "Dentistry", body: "Dental groups carry growing operational overhead across practices." },
+	{ emoji: "🐾", title: "Veterinary", body: "Vet groups face the same workflow pressures as human health." },
+	{ emoji: "🏡", title: "Aged Care", body: "Aged care providers carry heavy compliance and workflow demands." },
+	{ emoji: "🔗", title: "Common Thread", body: "Each has multiple locations, 50+ staff and $50M+ in revenue." },
+], accents.sky);
+
+const howCards = withAccent([
+	{ emoji: "🔍", title: "Vet Decisions", body: "Stress-test hard-to-reverse technology investments before you commit." },
+	{ emoji: "👥", title: "Build Team", body: "Hire an in-house technology team once it makes sense to own one." },
+	{ emoji: "🌏", title: "Offshore Delivery", body: "Run day-to-day delivery with an offshore team under clear priorities." },
+	{ emoji: "🚀", title: "Ship Ideas", body: "Turn founder ideas into prioritised work that actually ships." },
+	{ emoji: "⚙️", title: "Automate Systems", body: "Solve and automate your highest-value systems first." },
+	{ emoji: "⚖️", title: "Smart Sourcing", body: "Know where bespoke software pays off and where buying is smarter." },
+	{ emoji: "🔌", title: "Integrations", body: "Make practice management and accounting tools work together reliably." },
+	{ emoji: "🔒", title: "Security First", body: "Keep security and compliance in view from day one." },
+	{ emoji: "💬", title: "Plain English", body: "Translate technical detail into clear decisions for executives." },
+], accents.violet);
+
+const methodCardStyle =
+	"border-neutral-200 border-t-neutral-300 bg-neutral-50 dark:border-neutral-800 dark:border-t-neutral-700 dark:bg-neutral-900/40";
+const methodBadgeStyle =
+	"bg-neutral-200 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400";
+
+const methodSteps = [
+	{
+		title: "Coffee chat",
+		body: "Learn about you, your goals, and your business.",
+	},
+	{
+		title: "Discovery",
+		body: "Discover where high-leverage opportunities exist.",
+	},
+	{
+		title: "Engage",
+		body: "Short-term sprints based on outcomes and outputs.",
+	},
+];
+
 const calendarLink = "https://calendar.app.google/vpoAvYhRQRVANWyd9";
 ---
 
@@ -55,14 +102,28 @@ const calendarLink = "https://calendar.app.google/vpoAvYhRQRVANWyd9";
       class="max-w-lg mx-auto text-lg text-neutral-600 dark:text-neutral-400 mb-8"
     >
       Get control of your technology: hands-on engineering leadership for
-      health care founders and executives.
+      founders and executives.
     </p>
 
     <a
       href={calendarLink}
-      class="inline-block rounded-md px-6 py-3 font-semibold border border-neutral-300 dark:border-neutral-500 text-neutral-700 dark:text-neutral-400 bg-white dark:bg-neutral-800 hover:underline mb-12"
+      class="inline-flex items-center gap-2 rounded-lg font-semibold bg-neutral-900 text-white shadow-lg ring-1 ring-neutral-900/10 transition hover:-translate-y-0.5 hover:bg-neutral-700 hover:shadow-xl dark:bg-neutral-100 dark:text-neutral-900 dark:ring-white/20 dark:hover:bg-white px-8 py-4 text-lg mb-12"
     >
       Book a coffee chat
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2.5"
+          d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+      </svg>
     </a>
 
     <section id="positioning" class="px-0 sm:px-6 mt-12">
@@ -70,15 +131,15 @@ const calendarLink = "https://calendar.app.google/vpoAvYhRQRVANWyd9";
         class="flex flex-col-reverse items-center text-center sm:text-left sm:items-start sm:flex-row gap-12 mb-12"
       >
         <img
-          class="h-28 w-28 cursor-pointer dark:hover:grayscale-0 dark:grayscale -rotate-2 rounded-lg border-2 dark:opacity-75 border-neutral-200 p-2 shadow-lg transition-transform hover:-rotate-0 hover:scale-105 dark:border-neutral-800 dark:bg-neutral-900"
+          class="h-28 w-28 cursor-pointer -rotate-2 rounded-lg border-2 border-neutral-200 p-2 shadow-lg transition-transform hover:-rotate-0 hover:scale-105 dark:border-neutral-800 dark:bg-neutral-900"
           src={profile.src}
           alt="Profile"
         />
         <p class="text-md max-w-md opacity-80 pb-12">
-          I work with founders and executives of large, multi-site health care
-          businesses (allied health, hospitals, dentistry, vets, aged care) who
-          are experimenting with AI and vibe coding but want a professional in
-          the room. I work out where bespoke software will leverage you most.
+          I work with founders and executives of businesses who are
+          experimenting with AI but want a professional in the room or to vet
+          their technology decisions. I work out where bespoke software will
+          leverage you most and when buying is better.
         </p>
       </div>
     </section>
@@ -126,171 +187,220 @@ const calendarLink = "https://calendar.app.google/vpoAvYhRQRVANWyd9";
     </div>
   </section>
 
-  <section id="pain" class="max-w-4xl mx-auto px-4 py-6 text-center">
-    <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-6">
-      Transform your systems and workflows
-    </h2>
-    <p class="text-lg text-neutral-600 dark:text-neutral-400 mb-8">
-      Gain a competitive edge in your clinic network, platform, or practice
-      with software built around how you actually operate.
-    </p>
-  </section>
-
   <section
     id="transformation"
-    class="max-w-4xl mx-auto px-4 py-6 text-center rounded-lg bg-neutral-100 border-2 dark:border-neutral-800 dark:bg-neutral-900"
+    class="max-w-5xl mx-auto px-4 sm:px-10 py-12 sm:py-14 rounded-2xl bg-neutral-900 text-neutral-100 shadow-lg dark:border dark:border-neutral-800"
   >
-    <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-6">
-      Your partnered technology team
-    </h2>
-    <ul class="space-y-4 text-neutral-600 dark:text-neutral-400">
-      <li class="flex justify-center gap-2">
-        Bespoke software aimed where it gives you the most leverage.
-      </li>
-      <li class="flex justify-center gap-2">
-        A fractional CTO leading an outsourced delivery team.
-      </li>
-      <li class="flex justify-center gap-2">
-        A deep understanding of clinician and practitioner workflows and needs.
-      </li>
-      <li class="flex justify-center gap-2">
-        Integrations that work: Cliniko, Splose, Nookal, Halaxy, Xero, MYOB,
-        and QuickBooks.
-      </li>
-    </ul>
-    <p
-      class="text-lg font-semibold text-neutral-700 dark:text-neutral-400 mt-8"
-    >
-      Access to commercially minded, security-focused, HealthTech-experienced
-      software engineering talent without the long-term commitments.
-    </p>
+    <div class="grid md:grid-cols-2 gap-10 md:gap-14 items-center text-left">
+      <div>
+        <h2 class="text-3xl font-bold text-white dark:text-neutral-300 mb-4">
+          Your partnered technology team
+        </h2>
+        <p class="text-lg text-neutral-300 dark:text-neutral-400">
+          Access to commercially minded, security-focused,
+          HealthTech-experienced software engineering talent without the
+          long-term commitments.
+        </p>
+      </div>
+      <ul class="space-y-4 text-neutral-200 dark:text-neutral-400">
+        <li class="flex items-start gap-3">
+          <span
+            class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-700 text-neutral-100 dark:bg-neutral-800 dark:text-neutral-300"
+            aria-hidden="true"
+          >
+            <svg
+              class="h-3.5 w-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"></path>
+            </svg>
+          </span>
+          <span>Bespoke software aimed where it gives you the most leverage.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span
+            class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-700 text-neutral-100 dark:bg-neutral-800 dark:text-neutral-300"
+            aria-hidden="true"
+          >
+            <svg
+              class="h-3.5 w-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"></path>
+            </svg>
+          </span>
+          <span>A fractional CTO leading an outsourced delivery team.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span
+            class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-700 text-neutral-100 dark:bg-neutral-800 dark:text-neutral-300"
+            aria-hidden="true"
+          >
+            <svg
+              class="h-3.5 w-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"></path>
+            </svg>
+          </span>
+          <span>A deep understanding of clinician and practitioner workflows and needs.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span
+            class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-700 text-neutral-100 dark:bg-neutral-800 dark:text-neutral-300"
+            aria-hidden="true"
+          >
+            <svg
+              class="h-3.5 w-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"></path>
+            </svg>
+          </span>
+          <span>Integrations that work: Cliniko, Splose, Nookal, Halaxy, Xero, MYOB, and QuickBooks.</span>
+        </li>
+      </ul>
+    </div>
   </section>
 
-  <section id="method" class="max-w-4xl mx-auto px-4 py-16 text-center">
-    <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-6">
+  <section id="method" class="max-w-5xl mx-auto px-4 py-16 text-center">
+    <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-16">
       The Method
     </h2>
-    <div class="grid md:grid-cols-3 gap-8 mt-12">
-      <div
-        class="p-6 rounded-lg border bg-white dark:bg-black border-neutral-200 dark:border-neutral-800"
-      >
-        <h3
-          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
-        >
-          1. Coffee chat
-        </h3>
-        <p class="text-neutral-600 dark:text-neutral-400">
-          Learn about you, your goals, and your business.
-        </p>
-      </div>
-      <div
-        class="p-6 rounded-lg border bg-white dark:bg-black border-neutral-200 dark:border-neutral-800"
-      >
-        <h3
-          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
-        >
-          2. Value audit
-        </h3>
-        <p class="text-neutral-600 dark:text-neutral-400">
-          Discover where high-leverage opportunities exist.
-        </p>
-      </div>
-      <div
-        class="p-6 rounded-lg border bg-white dark:bg-black border-neutral-200 dark:border-neutral-800"
-      >
-        <h3
-          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
-        >
-          3. Engage
-        </h3>
-        <p class="text-neutral-600 dark:text-neutral-400">
-          Short-term sprints based on outcomes and outputs.
-        </p>
-      </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      {
+        methodSteps.map((step, i) => (
+          <div
+            class:list={[
+              "rounded-xl border border-t-4 p-6 shadow-sm transition-transform duration-200 hover:-translate-y-1",
+              i % 2 === 0 ? "hover:-rotate-1" : "hover:rotate-1",
+              methodCardStyle,
+            ]}
+          >
+            <div
+              class:list={[
+                "mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full text-xl font-bold",
+                methodBadgeStyle,
+              ]}
+              aria-hidden="true"
+            >
+              {i + 1}
+            </div>
+            <h3 class="text-xl font-semibold mb-4 text-neutral-800 dark:text-neutral-300">
+              <span class="sr-only">{i + 1}. </span>{step.title}
+            </h3>
+            <p class="text-neutral-600 dark:text-neutral-400">{step.body}</p>
+          </div>
+        ))
+      }
     </div>
   </section>
 
   <section
     id="who-its-for"
-    class="max-w-4xl mx-auto px-4 py-20 text-center rounded-lg"
+    class="max-w-5xl mx-auto px-4 py-20 text-center rounded-lg"
   >
     <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-16">
       Who This Is For
     </h2>
 
-    <div class="grid md:grid-cols-3 gap-8">
-      <div
-        class="bg-white dark:bg-black p-8 rounded-xl border border-neutral-200 dark:border-neutral-800"
-      >
-        <h3
-          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
-        >
-          Allied Health
-        </h3>
-        <p class="text-neutral-600 dark:text-neutral-400">
-          Multi-clinic physio, psychology, OT and allied health groups, often running on Cliniko, Splose, Nookal or Halaxy.
-        </p>
-      </div>
-      <div
-        class="bg-white dark:bg-black p-8 rounded-xl border border-neutral-200 dark:border-neutral-800"
-      >
-        <h3
-          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
-        >
-          Hospitals
-        </h3>
-        <p class="text-neutral-600 dark:text-neutral-400">
-          Hospital groups with complex operations spread across multiple sites.
-        </p>
-      </div>
-      <div
-        class="bg-white dark:bg-black p-8 rounded-xl border border-neutral-200 dark:border-neutral-800"
-      >
-        <h3
-          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
-        >
-          Dentistry
-        </h3>
-        <p class="text-neutral-600 dark:text-neutral-400">
-          Dental groups with multiple practices and growing operational overhead.
-        </p>
-      </div>
-      <div
-        class="bg-white dark:bg-black p-8 rounded-xl border border-neutral-200 dark:border-neutral-800"
-      >
-        <h3
-          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
-        >
-          Veterinary
-        </h3>
-        <p class="text-neutral-600 dark:text-neutral-400">
-          Vet groups scaling across locations, with the same workflow pressures as human health.
-        </p>
-      </div>
-      <div
-        class="bg-white dark:bg-black p-8 rounded-xl border border-neutral-200 dark:border-neutral-800"
-      >
-        <h3
-          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
-        >
-          Aged Care
-        </h3>
-        <p class="text-neutral-600 dark:text-neutral-400">
-          Providers running multiple facilities with heavy compliance and workflow demands.
-        </p>
-      </div>
-      <div
-        class="bg-white dark:bg-black p-8 rounded-xl border border-neutral-200 dark:border-neutral-800"
-      >
-        <h3
-          class="text-xl font-semibold text-neutral-700 dark:text-neutral-400 mb-4"
-        >
-          The Common Thread
-        </h3>
-        <p class="text-neutral-600 dark:text-neutral-400">
-          Multiple locations, 50+ staff, and $50M+ in revenue.
-        </p>
-      </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      {
+        whoCards.map((card, i) => (
+          <div
+            class:list={[
+              "rounded-xl border border-t-4 p-6 shadow-sm transition-transform duration-200 hover:-translate-y-1 dark:grayscale",
+              i % 2 === 0 ? "hover:-rotate-1" : "hover:rotate-1",
+              card.accent.card,
+            ]}
+          >
+            <div
+              class:list={[
+                "mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full text-2xl",
+                card.accent.badge,
+              ]}
+              aria-hidden="true"
+            >
+              {card.emoji}
+            </div>
+            <h3
+              class:list={[
+                "text-xl font-semibold mb-4 md:max-lg:min-h-14",
+                card.accent.title,
+              ]}
+            >
+              {card.title}
+            </h3>
+            <p class="text-neutral-600 dark:text-neutral-400">{card.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section
+    id="how-its-done"
+    class="max-w-5xl mx-auto px-4 py-20 text-center rounded-lg"
+  >
+    <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-16">
+      How It's Done
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      {
+        howCards.map((card, i) => (
+          <div
+            class:list={[
+              "rounded-xl border border-t-4 p-6 shadow-sm transition-transform duration-200 hover:-translate-y-1 dark:grayscale",
+              i % 2 === 0 ? "hover:-rotate-1" : "hover:rotate-1",
+              card.accent.card,
+            ]}
+          >
+            <div
+              class:list={[
+                "mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full text-2xl",
+                card.accent.badge,
+              ]}
+              aria-hidden="true"
+            >
+              {card.emoji}
+            </div>
+            <h3
+              class:list={[
+                "text-xl font-semibold mb-4 md:max-lg:min-h-14",
+                card.accent.title,
+              ]}
+            >
+              {card.title}
+            </h3>
+            <p class="text-neutral-600 dark:text-neutral-400">{card.body}</p>
+          </div>
+        ))
+      }
     </div>
   </section>
 
@@ -325,7 +435,7 @@ const calendarLink = "https://calendar.app.google/vpoAvYhRQRVANWyd9";
               <img
                 src={testimonial.image.src}
                 alt={testimonial.name}
-                class="w-24 h-24 rounded-full mb-4 object-cover dark:hover:grayscale-0 dark:grayscale "
+                class="w-24 h-24 rounded-full mb-4 object-cover"
               />
             ) : (
               <div
@@ -398,9 +508,23 @@ const calendarLink = "https://calendar.app.google/vpoAvYhRQRVANWyd9";
 
     <a
       href={calendarLink}
-      class="inline-block rounded-md px-8 py-4 font-semibold border border-neutral-300 dark:border-neutral-500 text-neutral-700 dark:text-neutral-400 bg-white dark:bg-neutral-800 hover:underline mb-4"
+      class="inline-flex items-center gap-2 rounded-lg font-semibold bg-neutral-900 text-white shadow-lg ring-1 ring-neutral-900/10 transition hover:-translate-y-0.5 hover:bg-neutral-700 hover:shadow-xl dark:bg-neutral-100 dark:text-neutral-900 dark:ring-white/20 dark:hover:bg-white px-10 py-5 text-xl mb-4"
     >
       Book a coffee chat
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2.5"
+          d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+      </svg>
     </a>
     <p class="text-sm text-neutral-500 dark:text-neutral-500">
       Limited Avaliability.

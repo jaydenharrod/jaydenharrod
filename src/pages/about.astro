@@ -13,6 +13,33 @@ import backpack from "../../public/backpack.jpeg";
 import climbing from "../../public/climbing.jpeg";
 import toastie from "../../public/toastie.jpeg";
 import aboutBackground from "../../public/about-bg.png";
+
+const js = { name: "JavaScript", Icon: Javascript };
+const ts = { name: "TypeScript", Icon: Typescript };
+const react = { name: "React", Icon: React };
+const php = { name: "PHP", Icon: Php };
+const rails = { name: "Ruby on Rails", Icon: Rubyonrails };
+const dotnet = { name: ".NET", Icon: Dotnet };
+
+const cv = [
+	{ role: "Fractional CTO", company: "Twellve", href: "https://twellve.com/", tech: [], current: true },
+	{ role: "Senior Software Engineer", company: "Clinic Mastery", href: "https://clinicmastery.com/", tech: [js, ts, react, php] },
+	{ role: "Senior Software Engineer", company: "Covidence", href: "https://covidence.org/", tech: [js, ts, react, rails] },
+	{ role: "Senior Software Engineer", company: "Camplify", href: "https://camplify.com/", tech: [js, ts, react, rails] },
+	{ role: "Senior Software Engineer (founding)", company: "Betmakers", href: "https://betmakers.com/", tech: [js, ts, react, php] },
+	{ role: "Software Engineer", company: "Mudbath", href: "https://mudbath.com.au/", tech: [js, ts, react, dotnet] },
+	{ role: "Software Engineer", company: "hipages", href: "https://hipagesgroup.com.au/", tech: [js, ts, react, php] },
+	{ role: "Software Engineer", company: "Digivizer", href: "https://digivizer.com/", tech: [js, react, rails] },
+];
+
+const creatorFor = [
+	{ name: "Microsoft", href: "/about/" },
+	{ name: "Lenovo", href: "/about/" },
+	{ name: "YouTube", href: "/about/" },
+];
+
+const cardStyle =
+	"rounded-xl border border-t-4 border-neutral-200 border-t-neutral-300 bg-neutral-50 p-6 sm:p-8 shadow-sm dark:border-neutral-800 dark:border-t-neutral-700 dark:bg-neutral-900/40";
 ---
 
 <PageLayout meta={{ title: "About" }}>
@@ -51,135 +78,90 @@ import aboutBackground from "../../public/about-bg.png";
       </div>
     </div>
   </section>
-  <section
-    class="max-w-4xl mx-auto px-4 py-4 rounded-lg bg-neutral-100 border dark:border-neutral-800 dark:bg-neutral-900"
-  >
-    <h2 class="title mb-4 text-xl dark:text-neutral-300">About</h2>
-    <p class="text">
-      I'm an Australian-based technologist with 10 years of experience in
-      digital marketing and 10 years of experience in software design and
-      development. I now operate independently, focused on helping founder-led
-      companies scale.
-      <br />
-      <br />
-      In my spare time, I respond to emergencies and fly drones commercially.
-    </p>
-    <h3 class="title mb-4 text-xl dark:text-neutral-300">CV</h3>
-    <ul class="space-y-4 sm:space-y-2">
-      <li class="flex flex-col gap-x-2 sm:flex-row">
-        <span class="min-w-[120px]">Fractional CTO:</span>
-        <span class="flex items-center gap-2">
-          <a class="cactus-link" target="_blank" href="https://twellve.com/"
-            >Twellve</a
-          >
-        </span>
-      </li>
-      <li class="flex flex-col gap-x-2 sm:flex-row">
-        <span class="min-w-[120px]">Senior Software Engineer:</span>
-        <span class="flex items-center gap-2">
-          <a
-            class="cactus-link"
-            target="_blank"
-            href="https://clinicmastery.com/">Clinic Mastery</a
-          >
-          <Javascript class="h-5 w-5" name="simple-icons:javascript" />
-          <Typescript class="h-5 w-5" name="simple-icons:typescript" />
-          <React class="h-5 w-5" name="simple-icons:react" />
-          <Php class="h-5 w-5" name="simple-icons:php" />
-        </span>
-      </li>
-      <li class="flex flex-col gap-x-2 sm:flex-row">
-        <span class="min-w-[120px]">Senior Software Engineer:</span>
-        <span class="flex items-center gap-2">
-          <a class="cactus-link" target="_blank" href="https://covidence.org/"
-            >Covidence</a
-          >
-          <Javascript class="h-5 w-5" name="simple-icons:javascript" />
-          <Typescript class="h-5 w-5" name="simple-icons:typescript" />
-          <React class="h-5 w-5" name="simple-icons:react" />
-          <Rubyonrails class="h-5 w-5" name="simple-icons:ruby-on-rails" />
-        </span>
-      </li>
-      <li class="flex flex-col gap-x-2 sm:flex-row">
-        <span class="min-w-[120px]">Senior Software Engineer:</span>
-        <span class="flex items-center gap-2">
-          <a class="cactus-link" target="_blank" href="https://camplify.com/"
-            >Camplify</a
-          >
-          <Javascript class="h-5 w-5" name="simple-icons:javascript" />
-          <Typescript class="h-5 w-5" name="simple-icons:typescript" />
-          <React class="h-5 w-5" name="simple-icons:react" />
-          <Rubyonrails class="h-5 w-5" name="simple-icons:ruby-on-rails" />
-        </span>
-      </li>
-      <li class="flex flex-col gap-x-2 sm:flex-row">
-        <span class="min-w-[120px]">Senior Software Engineer (founding):</span>
-        <span class="flex items-center gap-2">
-          <a class="cactus-link" target="_blank" href="https://betmakers.com/"
-            >Betmakers</a
-          >
-          <Javascript class="h-5 w-5" name="simple-icons:javascript" />
-          <Typescript class="h-5 w-5" name="simple-icons:typescript" />
-          <React class="h-5 w-5" name="simple-icons:react" />
-          <Php class="h-5 w-5" name="simple-icons:php" />
-        </span>
-      </li>
-      <li class="flex flex-col gap-x-2 sm:flex-row">
-        <span class="min-w-[120px]">Software Engineer:</span>
-        <span class="flex items-center gap-2">
-          <a class="cactus-link" target="_blank" href="https://mudbath.com.au/"
-            >Mudbath</a
-          >
-          <Javascript class="h-5 w-5" name="simple-icons:javascript" />
-          <Typescript class="h-5 w-5" name="simple-icons:typescript" />
-          <React class="h-5 w-5" name="simple-icons:react" />
-          <Dotnet class="h-5 w-5" name="simple-icons:dot-net" />
-        </span>
-      </li>
-      <li class="flex flex-col gap-x-2 sm:flex-row">
-        <span class="min-w-[120px]">Software Engineer:</span>
-        <span class="flex items-center gap-2">
-          <a
-            class="cactus-link"
-            target="_blank"
-            href="https://hipagesgroup.com.au/">hipages</a
-          >
-          <Javascript class="h-5 w-5" name="simple-icons:javascript" />
-          <Typescript class="h-5 w-5" name="simple-icons:typescript" />
-          <React class="h-5 w-5" name="simple-icons:react" />
-          <Php class="h-5 w-5" name="simple-icons:php" />
-        </span>
-      </li>
-      <li class="flex flex-col gap-x-2 sm:flex-row">
-        <span class="min-w-[120px]">Software Engineer:</span>
-        <span class="flex items-center gap-2">
-          <a class="cactus-link" target="_blank" href="https://digivizer.com/"
-            >Digivizer</a
-          >
-          <Javascript class="h-5 w-5" name="simple-icons:javascript" />
-          <React class="h-5 w-5" name="simple-icons:react" />
-          <Rubyonrails class="h-5 w-5" name="simple-icons:ruby-on-rails" />
-        </span>
-      </li>
-      <li class="flex flex-col gap-x-2 sm:flex-row">
-        <span class="min-w-[120px]">Content Creator:</span>
-        <span>
-          <a class="cactus-link" target="_blank" href="/about/">Microsoft</a>
-        </span>
-      </li>
-      <li class="flex flex-col gap-x-2 sm:flex-row">
-        <span class="min-w-[120px]">Content Creator:</span>
-        <span>
-          <a class="cactus-link" target="_blank" href="/about/">Lenovo</a>
-        </span>
-      </li>
-      <li class="flex flex-col gap-x-2 sm:flex-row">
-        <span class="min-w-[120px]">Content Creator:</span>
-        <span>
-          <a class="cactus-link" target="_blank" href="/about/">YouTube</a>
-        </span>
-      </li>
-    </ul>
+  <section class="max-w-4xl mx-auto px-4 sm:px-0 mt-6 space-y-6">
+    <div class={cardStyle}>
+      <h2 class="title mb-6 text-2xl dark:text-neutral-300">About</h2>
+
+      <div class="space-y-4 text-neutral-700 dark:text-neutral-400">
+        <p>
+          I'm an Australian-based technologist with 10 years of experience in
+          digital marketing and 10 years of experience in software design and
+          development. I now operate independently, focused on helping
+          founder-led companies scale.
+        </p>
+      </div>
+    </div>
+
+    <div class={cardStyle}>
+      <h2 class="title mb-8 text-2xl dark:text-neutral-300">CV</h2>
+
+      <ol class="relative ms-2 border-s border-neutral-300 dark:border-neutral-700 space-y-7">
+        {
+          cv.map((item) => (
+            <li class="ms-6 relative">
+              <span
+                class:list={[
+                  "absolute -start-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-neutral-50 dark:border-neutral-900",
+                  item.current
+                    ? "bg-neutral-800 dark:bg-neutral-200 ring-4 ring-neutral-300 dark:ring-neutral-700"
+                    : "bg-neutral-400 dark:bg-neutral-600",
+                ]}
+              />
+              <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-300">
+                    <a class="cactus-link" target="_blank" rel="noopener" href={item.href}>
+                      {item.company}
+                    </a>
+                    {item.current && (
+                      <span class="ms-2 align-middle rounded-full bg-neutral-800 px-2 py-0.5 text-xs font-medium text-neutral-100 dark:bg-neutral-200 dark:text-neutral-900">
+                        Now
+                      </span>
+                    )}
+                  </h3>
+                  <p class="text-sm text-neutral-600 dark:text-neutral-400">
+                    {item.role}
+                  </p>
+                </div>
+                {item.tech.length > 0 && (
+                  <ul class="flex items-center gap-2 text-neutral-600 dark:text-neutral-400">
+                    {item.tech.map(({ name, Icon }) => (
+                      <li title={name}>
+                        <Icon class="h-5 w-5" aria-label={name} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))
+        }
+        <li class="ms-6 relative">
+          <span
+            class="absolute -start-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-neutral-50 bg-neutral-400 dark:border-neutral-900 dark:bg-neutral-600"
+          />
+          <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-300">
+            Content Creator
+          </h3>
+          <ul class="mt-2 flex flex-wrap gap-2">
+            {
+              creatorFor.map((c) => (
+                <li>
+                  <a
+                    class="inline-block rounded-full border border-neutral-300 bg-white px-3 py-1 text-sm text-neutral-700 hover:underline dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+                    target="_blank"
+                    rel="noopener"
+                    href={c.href}
+                  >
+                    {c.name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
+      </ol>
+    </div>
   </section>
   <div class="mt-12 pb-12 flex justify-center gap-4">
     <div
