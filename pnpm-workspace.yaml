@@ -4,7 +4,7 @@ ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
 
-# @tailwindcss/typography pins postcss-selector-parser@6.0.10 exactly (GHSA-rj75-hqrm-r3gf).
-# Remove once a typography release bumps it.
 overrides:
-  postcss-selector-parser@<6.1.5: ">=6.1.5"
+  postcss-selector-parser@<6.1.5: '>=6.1.5'
+  css-what@>=3.0.0 <8.1.0: '>=8.1.0'
+  css-what@>=2.0.0 <8.1.0: '>=8.1.0'
