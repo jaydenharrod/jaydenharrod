@@ -3,18 +3,15 @@ import PageLayout from "@/layouts/Base";
 import IconList from "@/components/IconList";
 import { SOCIAL_LINKS } from "@/data/constants";
 import { siteConfig } from "@/site-config";
-import SeedlingIcon from "remixicon/icons/Others/seedling-line.svg";
-import StackIcon from "remixicon/icons/Business/stack-line.svg";
-import BuildingIcon from "remixicon/icons/Buildings/building-2-line.svg";
-import StockIcon from "remixicon/icons/Finance/stock-line.svg";
+import Testimonial from "@/components/Testimonial";
 import SearchEyeIcon from "remixicon/icons/System/search-eye-line.svg";
 import RouteIcon from "remixicon/icons/Map/route-line.svg";
-import CpuIcon from "remixicon/icons/Device/cpu-line.svg";
+import BuildingIcon from "remixicon/icons/Buildings/building-2-line.svg";
 import UserSearchIcon from "remixicon/icons/User & Faces/user-search-line.svg";
-import FlaskIcon from "remixicon/icons/Health & Medical/flask-line.svg";
+import ShieldCheckIcon from "remixicon/icons/System/shield-check-line.svg";
 import SettingsIcon from "remixicon/icons/System/settings-3-line.svg";
-import FocusIcon from "remixicon/icons/Design/focus-3-line.svg";
-import ScalesIcon from "remixicon/icons/Others/scales-3-line.svg";
+import TeamIcon from "remixicon/icons/User & Faces/team-line.svg";
+import CpuIcon from "remixicon/icons/Device/cpu-line.svg";
 import ArrowRightUpIcon from "remixicon/icons/Arrows/arrow-right-up-line.svg";
 import ArrowRightIcon from "remixicon/icons/Arrows/arrow-right-line.svg";
 import CheckIcon from "remixicon/icons/System/check-line.svg";
@@ -40,55 +37,49 @@ const logos = [
 	{ src: allieLogo, alt: "Allie", invert: true, height: "h-8" },
 ];
 
-const testimonials = [
-	{
-		text: "Jayden took over our entire platform from a five-person agency and ran it on his own. Within about six months, ARR had doubled. He didn't just ship features. He set up a customer feedback loop that told us what to build next, and he turned our accounting and practice management integrations into something clients could rely on. He's the person I'd want in the room for any technical decision that touches the business.",
-		image: benProfile,
-		name: "Ben Lynch",
-		title: "CEO, Clinic Mastery",
-	},
-	{
-		text: "Jayden stepped in to run an independent audit of growthbox's product and engineering practice for one of our clients. In a single call he absorbed the context, within days we received a razor-sharp report that spanned everything from front-end usability to infrastructure resilience and development workflow. What impressed me most was the breadth of his insight and the clarity of his recommendations. Jayden can toggle effortlessly between strategic business outcomes and deep technical detail, translating complex findings into plain-English actions the whole team can rally behind.",
-		image: stuartProfile,
-		name: "Stuart Wan",
-		title: "CEO, GrowthBox",
-	},
-];
+const benTestimonial = {
+	text: "Jayden took over our entire platform from a five-person agency and ran it on his own. Within about six months, ARR had doubled. He didn't just ship features. He set up a customer feedback loop that told us what to build next, and he turned our accounting and practice management integrations into something clients could rely on. He's the person I'd want in the room for any technical decision that touches the business.",
+	image: benProfile,
+	name: "Ben Lynch",
+	title: "CEO, Clinic Mastery",
+};
+
+const stuartTestimonial = {
+	text: "Jayden stepped in to run an independent audit of growthbox's product and engineering practice for one of our clients. In a single call he absorbed the context, within days we received a razor-sharp report that spanned everything from front-end usability to infrastructure resilience and development workflow. What impressed me most was the breadth of his insight and the clarity of his recommendations. Jayden can toggle effortlessly between strategic business outcomes and deep technical detail, translating complex findings into plain-English actions the whole team can rally behind.",
+	image: stuartProfile,
+	name: "Stuart Wan",
+	title: "CEO, GrowthBox",
+};
 
 const whoSummary =
-	"Founders and executives across healthtech, fintech, insurtech, marketplaces and more";
+	"CEOs and founders of Australian companies that aren’t tech companies. Proven in healthtech; works in any industry.";
 
-const whoItems = [
-	{ Icon: SeedlingIcon, title: "Startups", body: "From hiring the founding team to the first cross-functional pod" },
-	{ Icon: StackIcon, title: "Scale-ups", body: "From one pod to many squads, and from domestic to global markets" },
-	{ Icon: BuildingIcon, title: "Established companies", body: "From outsourced to in-house, with platform ownership brought back inside" },
-	{ Icon: StockIcon, title: "Listed companies", body: "Governance, security, delivery, data and infrastructure held to ASX standards" },
+// What the CEO would say, in their words
+const soundFamiliar = [
+	{ Icon: RouteIcon, title: "The team says it’s on track. The roadmap hasn’t moved." },
+	{ Icon: BuildingIcon, title: "An agency built it. Nobody in-house owns it. Growth stalls." },
+	{ Icon: UserSearchIcon, title: "We need AI, but don’t know who to trust. What’s the right way?" },
+	{ Icon: ShieldCheckIcon, title: "Deals stall in security and compliance review. Pass GDPR, ISO 27001, SOC2." },
 ];
 
-const howItems = [
-	{ Icon: SearchEyeIcon, title: "Second opinion", body: "Meet monthly to pressure-test your one-way decisions" },
-	{ Icon: RouteIcon, title: "Beyond the MVP", body: "Turn your MVP into a real internal technology operation" },
-	{ Icon: CpuIcon, title: "Into the AI era", body: "Bring your product and ways of working into the AI era" },
-	{ Icon: UserSearchIcon, title: "Vet hires and vendors", body: "Check technology hires and vendor relationships before you commit" },
-	{ Icon: FlaskIcon, title: "New R&D", body: "Architect a new R&D activity inside your existing company" },
-	{ Icon: SettingsIcon, title: "Run engineering", body: "Manage your day-to-day engineering operation" },
-	{ Icon: FocusIcon, title: "Own an outcome", body: "Take a specific outcome that needs an owner and move it" },
-	{ Icon: ScalesIcon, title: "Build or buy", body: "Know where bespoke software pays off and where buying is smarter" },
+const afterAudit = [
+	{ Icon: SettingsIcon, title: "Run the fix", body: "I lead the team and the delivery until the plan is done" },
+	{ Icon: TeamIcon, title: "Agency to in-house", body: "Take the platform back, build the internal operation, make the first hires" },
+	{ Icon: CpuIcon, title: "AI that earns", body: "Ship production AI on top of what you have, and clean up AI-written code that has become a liability" },
+	{ Icon: SearchEyeIcon, title: "Second opinion", body: "Meet monthly to pressure-test big, one-way decisions, hires and vendors" },
 ];
 
 const headlineResults = [
-	{ figure: "1 → 50", label: "Engineering team size" },
-	{ figure: "30 days", label: "End-to-end ownership ramp-up" },
-	{ figure: "2× ARR", label: "Through product judgement" },
-	{ figure: "$0 → $90M", label: "In revenue growth" },
+	{ figure: "30 days", label: "Agency to in-house takeover" },
+	{ figure: "2×", label: "ARR in six months, after the takeover" },
+	{ figure: "1 → 50", label: "Engineers, from first hire" },
+	{ figure: "3 months → 3 days", label: "Enterprise onboarding with IaC" },
 ];
 
 const moreResults = [
-	"Led the architecture of a product’s first production AI feature",
-	"Unblocked multi-year stalled product engagement KPIs",
-	"Built a 24/7 production support team to maintain enterprise SLAs",
-	"Took platforms from ANZ into the EU, North America and Asia, twice",
-	"Navigated dozens of mergers and acquisitions",
+	"Shipped a product’s first production AI feature",
+	"Led a European acquisition integration at ASX-listed Camplify: GDPR, EU infrastructure, white-labelling",
+	"Set up the handover to a 24/7 global support team for enterprise SLAs",
 ];
 
 const methodSteps = [
@@ -97,22 +88,22 @@ const methodSteps = [
 		body: "Learn about you, your goals and your business",
 	},
 	{
-		title: "Discovery",
-		body: "Find where the high-leverage opportunities are",
+		title: "Technology audit",
+		body: "Fixed scope, fixed price. Architecture, security, delivery and AI risk. You get a risk list and a 90-day plan.",
 	},
 	{
-		title: "Engage",
-		body: "Short sprints measured on outcomes and outputs",
+		title: "Fix",
+		body: "I run the plan in short sprints, measured on outcomes",
 	},
 ];
 
 const calendarLink = "https://calendar.app.google/vpoAvYhRQRVANWyd9";
+const ctoDirectoryLink = "https://ctodirectory.com/profile/jayden-harrod";
 
 const partnerPoints = [
-	"Bespoke software aimed where it gives you the most leverage",
-	"A fractional CTO leading your in-house or outsourced delivery team",
-	"Hands-on across marketing, sales, support, finance, product and engineering",
-	"AI recommendations based on what’s valuable, not what’s new",
+	"I lead your in-house or outsourced team",
+	"I’ve worked in sales, marketing, support and product, so I judge tech by what it earns and costs",
+	"I recommend the AI that’s worth it, not whatever is newest",
 ];
 
 // Shared by the hero and closing call to action: 48px tall, colour change on
@@ -120,13 +111,10 @@ const partnerPoints = [
 const primaryButton =
 	"inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-lg font-medium bg-neutral-900 text-neutral-50 shadow-sm transition-[background-color,transform] hover:bg-neutral-700 active:scale-[0.98] dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white";
 
-// Hero buttons sit on the darkened painting in both themes: a light primary
-// and a translucent secondary, like text on the About and Gear banners
+// The hero button sits on the darkened painting in both themes, so it stays
+// light, like text on the About and Gear banners
 const heroPrimaryButton =
 	"inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-lg font-medium bg-neutral-50 text-neutral-900 shadow-sm transition-[background-color,transform] hover:bg-white active:scale-[0.98]";
-
-const heroSecondaryButton =
-	"inline-flex items-center gap-2 rounded-lg border border-white/30 bg-neutral-950/30 px-5 py-3 font-medium text-neutral-50 transition-[background-color,transform] hover:bg-neutral-950/45 active:scale-[0.98]";
 
 const sectionHeading = "text-3xl font-medium text-fg";
 
@@ -139,7 +127,7 @@ const person = {
 	image: new URL(profile.src, Astro.site).href,
 	jobTitle: "Fractional CTO",
 	sameAs: [
-		"https://ctodirectory.com/profile/jayden-harrod",
+		ctoDirectoryLink,
 		SOCIAL_LINKS.linkedin,
 		SOCIAL_LINKS.github,
 		SOCIAL_LINKS.youtube,
@@ -149,10 +137,10 @@ const person = {
 
 <PageLayout
   meta={{
-    title: "Fractional CTO",
+    title: "Fractional CTO for Aussie CEOs",
     brandFirst: true,
     description:
-      "Fractional CTO for Aussie companies: the audit, the takeover, the fix and the hand-off.",
+      "Fractional CTO for Australian CEOs who want tech and AI outcomes without building a tech team. Starts with a fixed-price technology audit.",
   }}
 >
   <script type="application/ld+json" set:html={JSON.stringify(person)} />
@@ -161,6 +149,7 @@ const person = {
     <div
       class="relative overflow-hidden rounded-2xl border border-hairline"
     >
+      <!-- Decorative backdrop: empty alt keeps it out of screen readers -->
       <Image
         src={heroPainting}
         alt=""
@@ -179,19 +168,15 @@ const person = {
         <h1
           class="font-serif text-[2.5rem] sm:text-6xl leading-[1.05] tracking-[-0.02em] text-neutral-50 mb-4"
         >
-          Fractional CTO
+          Fractional CTO for Aussie CEOs
         </h1>
         <p class="mb-10 text-lg text-neutral-200 sm:text-xl">
-          Building AI-Native Engineering Organisations
+          Tech and AI outcomes, without building a tech team.
         </p>
-        <div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div class="flex justify-center">
           <a href={calendarLink} target="_blank" rel="noopener" class={heroPrimaryButton}>
             Book a chat
             <ArrowRightIcon class="h-5 w-5" aria-hidden="true" />
-          </a>
-          <a href="https://ctodirectory.com/profile/jayden-harrod" target="_blank" rel="noopener" class={heroSecondaryButton}>
-            Find me on the CTO Directory
-            <ArrowRightUpIcon class="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -208,16 +193,17 @@ const person = {
         class="h-24 w-24 shrink-0 rounded-lg object-cover"
       />
       <p class="text-fg-2">
-        I’ve led technology across healthtech, fintech, insurtech and
-        marketplaces, from founding teams to global squads. Working
-        fractionally lets me help more companies and stay current on AI, so I
-        only recommend what’s valuable.
+        Your tech team reports green, but the roadmap hasn’t moved. Or you know
+        you need AI, and you’re not sure who to trust to do it right. I’m a
+        fractional CTO for Australian CEOs who want the outcome, not a tech
+        department.
       </p>
     </div>
 
+    <p class="mt-16 text-center text-sm text-fg-3">Where I’ve led technology</p>
     <ul
-      class="mt-16 grid grid-cols-3 items-center gap-x-6 gap-y-8 sm:grid-cols-6"
-      aria-label="Companies Jayden has worked with"
+      class="mt-6 grid grid-cols-3 items-center gap-x-6 gap-y-8 sm:grid-cols-6"
+      aria-label="Companies where Jayden has led technology"
     >
       {
         logos.map((logo) => (
@@ -237,6 +223,15 @@ const person = {
     </ul>
   </section>
 
+  <section id="who-its-for" class="py-12">
+    <h2 class:list={[sectionHeading, "mb-4"]}>Who this is for</h2>
+    <p class="mb-10 max-w-xl text-lg text-fg-2">
+      {whoSummary}
+    </p>
+    <h3 class="mb-6 text-xl font-medium text-fg">Sound familiar?</h3>
+    <IconList items={soundFamiliar} />
+  </section>
+
   <section
     id="transformation"
     class="my-12 rounded-2xl bg-neutral-900 px-6 py-12 text-neutral-100 sm:px-10 sm:py-14 dark:border dark:border-white/10"
@@ -244,11 +239,11 @@ const person = {
     <div class="grid items-center gap-10 text-left md:grid-cols-2 md:gap-14">
       <div>
         <h2 class="mb-4 text-3xl font-medium text-neutral-50">
-          Your kind technology partner
+          A partner, not an agency
         </h2>
         <p class="text-lg text-neutral-300">
-          Commercially minded, security-focused technology leadership without
-          the long-term commitment of a full-time hire
+          Commercially minded and security-focused. I own the result, not just
+          the advice.
         </p>
       </div>
       <ul class="space-y-4 text-neutral-200">
@@ -296,19 +291,14 @@ const person = {
         ))
       }
     </ol>
-  </section>
-
-  <section id="who-its-for" class="py-12">
-    <h2 class:list={[sectionHeading, "mb-4"]}>Who this is for</h2>
-    <p class="mb-8 max-w-xl text-lg text-fg-2">
-      {whoSummary}
-    </p>
-    <IconList items={whoItems} />
+    <div class="mt-12 border-t border-hairline pt-10">
+      <Testimonial {...stuartTestimonial} />
+    </div>
   </section>
 
   <section id="how-its-done" class="py-12">
-    <h2 class:list={[sectionHeading, "mb-8"]}>How it’s done</h2>
-    <IconList items={howItems} />
+    <h2 class:list={[sectionHeading, "mb-8"]}>After the audit</h2>
+    <IconList items={afterAudit} />
   </section>
 
   <section id="results" class="py-12">
@@ -344,35 +334,19 @@ const person = {
 
   <section id="proof" class="py-12">
     <h2 class:list={[sectionHeading, "mb-8"]}>What clients say</h2>
-    <div class="divide-y divide-hairline">
-      {
-        testimonials.map((testimonial) => (
-          <figure class="py-10 first:pt-0 last:pb-0">
-            <blockquote class="text-lg text-neutral-700 dark:text-neutral-300">
-              <p>“{testimonial.text}”</p>
-            </blockquote>
-            <figcaption class="mt-6 flex items-center gap-4">
-              <Image
-                src={testimonial.image}
-                alt=""
-                width={96}
-                class="h-12 w-12 rounded-full object-cover"
-              />
-              <div>
-                <p class="font-medium text-fg">{testimonial.name}</p>
-                <p class="text-sm text-fg-3">{testimonial.title}</p>
-              </div>
-            </figcaption>
-          </figure>
-        ))
-      }
-    </div>
+    <Testimonial {...benTestimonial} />
+    <p class="mt-10 text-fg-2">
+      <a class="cactus-link inline-flex items-center gap-1" href={ctoDirectoryLink} target="_blank" rel="noopener">
+        Find me on the CTO Directory
+        <ArrowRightUpIcon class="h-4 w-4" aria-hidden="true" />
+      </a>
+    </p>
   </section>
 
   <section id="cta" class="py-24 text-center">
     <h2 class:list={[sectionHeading, "mb-4"]}>Start with a chat</h2>
     <p class="mb-8 text-lg text-fg-2">
-      All discussions are free until we agree on the best plan for you
+      Free until we agree the plan. Most work starts with a fixed-price audit.
     </p>
     <a href={calendarLink} target="_blank" rel="noopener" class={primaryButton}>
       Book a chat

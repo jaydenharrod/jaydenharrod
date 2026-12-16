@@ -1,0 +1,26 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+	text: string;
+	image: ImageMetadata;
+	name: string;
+	title: string;
+}
+
+const { text, image, name, title } = Astro.props;
+---
+
+<figure>
+  <blockquote class="text-lg text-neutral-700 dark:text-neutral-300">
+    <p>“{text}”</p>
+  </blockquote>
+  <figcaption class="mt-6 flex items-center gap-4">
+    <Image src={image} alt="" width={96} class="h-12 w-12 rounded-full object-cover" />
+    <div>
+      <p class="font-medium text-fg">{name}</p>
+      <p class="text-sm text-fg-3">{title}</p>
+    </div>
+  </figcaption>
+</figure>

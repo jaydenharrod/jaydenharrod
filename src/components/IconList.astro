@@ -2,7 +2,7 @@
 import type { SvgComponent } from "astro/types";
 
 interface Props {
-	items: { Icon: SvgComponent; title: string; body: string }[];
+	items: { Icon: SvgComponent; title: string; body?: string }[];
 }
 
 const { items } = Astro.props;
@@ -15,7 +15,7 @@ const { items } = Astro.props;
         <Icon class="mt-0.5 h-5 w-5 shrink-0 text-fg-3" aria-hidden="true" />
         <div>
           <h3 class="font-medium text-fg">{title}</h3>
-          <p class="mt-1 text-fg-2">{body}</p>
+          {body && <p class="mt-1 text-fg-2">{body}</p>}
         </div>
       </li>
     ))
