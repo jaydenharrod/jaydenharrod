@@ -30,21 +30,24 @@ const { page } = Astro.props;
 const { tag } = Astro.params;
 
 const meta = {
-	title: `Tag: ${tag}`,
-	description: `View all posts with the tag - ${tag}`,
+	title:
+		page.currentPage > 1
+			? `Posts tagged “${tag}” – Page ${page.currentPage}`
+			: `Posts tagged “${tag}”`,
+	description: `Posts by Jayden Harrod tagged “${tag}”`,
 };
 
 const paginationProps = {
 	...(page.url.prev && {
 		prevUrl: {
 			url: page.url.prev,
-			text: `← Previous Tags`,
+			text: `← Previous posts`,
 		},
 	}),
 	...(page.url.next && {
 		nextUrl: {
 			url: page.url.next,
-			text: `Next Tags →`,
+			text: `Next posts →`,
 		},
 	}),
 };

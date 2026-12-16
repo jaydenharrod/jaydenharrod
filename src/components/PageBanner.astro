@@ -1,0 +1,36 @@
+---
+// Painted landscape header for top-level pages. A flat warm scrim keeps the
+// title legible without tinting the painting.
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+	image: ImageMetadata;
+	title: string;
+}
+
+const { image, title } = Astro.props;
+---
+
+<section class="mb-6">
+  <div
+    class="relative h-80 overflow-hidden rounded-2xl border border-neutral-900/10 dark:border-white/10"
+  >
+    <Image
+      src={image}
+      alt=""
+      widths={[768, image.width]}
+      sizes="(min-width: 768px) 704px, 100vw"
+      loading="eager"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 bg-neutral-950/45 dark:bg-neutral-950/55"></div>
+    <div
+      class="relative flex h-full flex-col items-center justify-center px-4 text-center text-neutral-50"
+    >
+      <h1 class="font-serif text-6xl leading-none tracking-[-0.03em] sm:text-7xl">
+        {title}
+      </h1>
+    </div>
+  </div>
+</section>

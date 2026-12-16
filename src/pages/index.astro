@@ -1,6 +1,22 @@
 ---
 import PageLayout from "@/layouts/Base";
-import { accents } from "../utils/accents";
+import SeedlingIcon from "remixicon/icons/Others/seedling-line.svg";
+import StackIcon from "remixicon/icons/Business/stack-line.svg";
+import BuildingIcon from "remixicon/icons/Buildings/building-2-line.svg";
+import StockIcon from "remixicon/icons/Finance/stock-line.svg";
+import SearchEyeIcon from "remixicon/icons/System/search-eye-line.svg";
+import RouteIcon from "remixicon/icons/Map/route-line.svg";
+import CpuIcon from "remixicon/icons/Device/cpu-line.svg";
+import UserSearchIcon from "remixicon/icons/User & Faces/user-search-line.svg";
+import FlaskIcon from "remixicon/icons/Health & Medical/flask-line.svg";
+import SettingsIcon from "remixicon/icons/System/settings-3-line.svg";
+import FocusIcon from "remixicon/icons/Design/focus-3-line.svg";
+import ScalesIcon from "remixicon/icons/Others/scales-3-line.svg";
+import ArrowRightUpIcon from "remixicon/icons/Arrows/arrow-right-up-line.svg";
+import ArrowRightIcon from "remixicon/icons/Arrows/arrow-right-line.svg";
+import CheckIcon from "remixicon/icons/System/check-line.svg";
+import { Image } from "astro:assets";
+import heroPainting from "../../public/hero-painting.jpeg";
 import profile from "../../public/profile.png";
 import camplifyLogo from "../../public/chl-logo.png";
 import betmakersLogo from "../../public/betmakers-logo.png";
@@ -12,12 +28,13 @@ import stuartProfile from "../../public/stuart.avif";
 import benProfile from "../../public/ben.png";
 
 const logos = [
+	// height evens out how much empty space each logo file has around it
 	{ src: hipagesLogo.src, alt: "hipages", invert: true },
 	{ src: covidenceLogo.src, alt: "Covidence", invert: true },
 	{ src: betmakersLogo.src, alt: "BetMakers", invert: true },
 	{ src: camplifyLogo.src, alt: "Camplify", invert: true },
 	{ src: digivizerLogo.src, alt: "Digivizer", invert: false },
-	{ src: allieLogo.src, alt: "Digivizer", invert: true },
+	{ src: allieLogo.src, alt: "Allie", invert: true, height: "h-8" },
 ];
 
 const testimonials = [
@@ -35,541 +52,340 @@ const testimonials = [
 	},
 ];
 
-const withAccent = (
-	cards: { emoji: string; title: string; body: string }[],
-	accent: (typeof accents)[keyof typeof accents],
-) => cards.map((card) => ({ ...card, accent }));
+const whoSummary =
+	"Founders and executives across healthtech, fintech, insurtech, marketplaces and more";
 
-const whoCards = withAccent([
-	{ emoji: "🩺", title: "Allied Health", body: "Multi-clinic groups often run on tools like Cliniko, Splose, Nookal and Halaxy." },
-	{ emoji: "🏥", title: "Hospitals", body: "Hospital groups run complex operations across multiple sites." },
-	{ emoji: "🦷", title: "Dentistry", body: "Dental groups carry growing operational overhead across practices." },
-	{ emoji: "🐾", title: "Veterinary", body: "Vet groups face the same workflow pressures as human health." },
-	{ emoji: "🏡", title: "Aged Care", body: "Aged care providers carry heavy compliance and workflow demands." },
-	{ emoji: "🔗", title: "Common Thread", body: "Each has multiple locations, 50+ staff and $50M+ in revenue." },
-], accents.sky);
+const whoItems = [
+	{ Icon: SeedlingIcon, title: "Startups", body: "From hiring the founding team to the first cross-functional pod" },
+	{ Icon: StackIcon, title: "Scale-ups", body: "From one pod to many squads, and from domestic to global markets" },
+	{ Icon: BuildingIcon, title: "Established companies", body: "From outsourced to in-house, with platform ownership brought back inside" },
+	{ Icon: StockIcon, title: "Listed companies", body: "Governance, security, delivery, data and infrastructure held to ASX standards" },
+];
 
-const howCards = withAccent([
-	{ emoji: "🔍", title: "Vet Decisions", body: "Stress-test hard-to-reverse technology investments before you commit." },
-	{ emoji: "👥", title: "Build Team", body: "Hire an in-house technology team once it makes sense to own one." },
-	{ emoji: "🌏", title: "Offshore Delivery", body: "Run day-to-day delivery with an offshore team under clear priorities." },
-	{ emoji: "🚀", title: "Ship Ideas", body: "Turn founder ideas into prioritised work that actually ships." },
-	{ emoji: "⚙️", title: "Automate Systems", body: "Solve and automate your highest-value systems first." },
-	{ emoji: "⚖️", title: "Smart Sourcing", body: "Know where bespoke software pays off and where buying is smarter." },
-	{ emoji: "🔌", title: "Integrations", body: "Make practice management and accounting tools work together reliably." },
-	{ emoji: "🔒", title: "Security First", body: "Keep security and compliance in view from day one." },
-	{ emoji: "💬", title: "Plain English", body: "Translate technical detail into clear decisions for executives." },
-], accents.violet);
+const howItems = [
+	{ Icon: SearchEyeIcon, title: "Second opinion", body: "Meet monthly to pressure-test your one-way decisions" },
+	{ Icon: RouteIcon, title: "Beyond the MVP", body: "Turn your MVP into a real internal technology operation" },
+	{ Icon: CpuIcon, title: "Into the AI era", body: "Bring your product and ways of working into the AI era" },
+	{ Icon: UserSearchIcon, title: "Vet hires and vendors", body: "Check technology hires and vendor relationships before you commit" },
+	{ Icon: FlaskIcon, title: "New R&D", body: "Architect a new R&D activity inside your existing company" },
+	{ Icon: SettingsIcon, title: "Run engineering", body: "Manage your day-to-day engineering operation" },
+	{ Icon: FocusIcon, title: "Own an outcome", body: "Take a specific outcome that needs an owner and move it" },
+	{ Icon: ScalesIcon, title: "Build or buy", body: "Know where bespoke software pays off and where buying is smarter" },
+];
 
-const methodCardStyle =
-	"border-neutral-200 border-t-neutral-300 bg-neutral-50 dark:border-neutral-800 dark:border-t-neutral-700 dark:bg-neutral-900/40";
-const methodBadgeStyle =
-	"bg-neutral-200 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400";
+const headlineResults = [
+	{ figure: "1 → 50", label: "Engineering team size" },
+	{ figure: "30 days", label: "End-to-end ownership ramp-up" },
+	{ figure: "2× ARR", label: "Through product judgement" },
+	{ figure: "$0 → $90M", label: "In revenue growth" },
+];
+
+const moreResults = [
+	"Led the architecture of a product’s first production AI feature",
+	"Unblocked multi-year stalled product engagement KPIs",
+	"Built a 24/7 production support team to maintain enterprise SLAs",
+	"Took platforms from ANZ into the EU, North America and Asia, twice",
+	"Navigated dozens of mergers and acquisitions",
+];
 
 const methodSteps = [
 	{
 		title: "Coffee chat",
-		body: "Learn about you, your goals, and your business.",
+		body: "Learn about you, your goals and your business",
 	},
 	{
 		title: "Discovery",
-		body: "Discover where high-leverage opportunities exist.",
+		body: "Find where the high-leverage opportunities are",
 	},
 	{
 		title: "Engage",
-		body: "Short-term sprints based on outcomes and outputs.",
+		body: "Short sprints measured on outcomes and outputs",
 	},
 ];
 
 const calendarLink = "https://calendar.app.google/vpoAvYhRQRVANWyd9";
+
+const partnerPoints = [
+	"Bespoke software aimed where it gives you the most leverage",
+	"A fractional CTO leading your in-house or outsourced delivery team",
+	"Hands-on across marketing, sales, support, finance, product and engineering",
+	"AI recommendations based on what’s valuable, not what’s new",
+];
+
+// Shared by the hero and closing call to action: 48px tall, colour change on
+// hover, a slight press on click
+const primaryButton =
+	"inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-lg font-medium bg-neutral-900 text-neutral-50 shadow-sm transition-[background-color,transform] hover:bg-neutral-700 active:scale-[0.98] dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white";
+
+// Hero buttons sit on the darkened painting in both themes: a light primary
+// and a translucent secondary, like text on the About and Studies banners
+const heroPrimaryButton =
+	"inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-lg font-medium bg-neutral-50 text-neutral-900 shadow-sm transition-[background-color,transform] hover:bg-white active:scale-[0.98]";
+
+const heroSecondaryButton =
+	"inline-flex items-center gap-2 rounded-lg border border-white/30 bg-neutral-950/30 px-5 py-3 font-medium text-neutral-50 transition-[background-color,transform] hover:bg-neutral-950/45 active:scale-[0.98]";
+
+const sectionHeading = "text-3xl font-medium text-neutral-900 dark:text-neutral-100";
 ---
 
 <PageLayout
   meta={{
-    title: "Home",
+    title: "Fractional CTO for Aussie companies",
+    brandFirst: true,
     description:
-      "Fractional CTO for Aussie Founders: the audit, the takeover, the fix, and the hand-off.",
+      "Fractional CTO for Aussie companies: the audit, the takeover, the fix and the hand-off.",
   }}
 >
-  <section id="hero" class="text-center">
-    <h1
-      class="text-4xl sm:text-5xl font-extrabold text-neutral-800 dark:text-neutral-400 py-6"
+  <section id="hero" class="pb-12">
+    <div
+      class="relative overflow-hidden rounded-2xl border border-neutral-900/10 dark:border-white/10"
     >
-      Fractional CTO for<br />
-      <span class="whitespace-nowrap">Aussie Founders</span>
-    </h1>
-    <p
-      class="max-w-lg mx-auto text-lg text-neutral-600 dark:text-neutral-400 mb-8"
-    >
-      Get control of your technology: hands-on engineering leadership for
-      founders and executives.
-    </p>
-
-    <a
-      href={calendarLink}
-      class="inline-flex items-center gap-2 rounded-lg font-semibold bg-neutral-900 text-white shadow-lg ring-1 ring-neutral-900/10 transition hover:-translate-y-0.5 hover:bg-neutral-700 hover:shadow-xl dark:bg-neutral-100 dark:text-neutral-900 dark:ring-white/20 dark:hover:bg-white px-8 py-4 text-lg mb-12"
-    >
-      Book a coffee chat
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        class="h-5 w-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        aria-hidden="true"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2.5"
-          d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-      </svg>
-    </a>
-
-    <section id="positioning" class="px-0 sm:px-6 mt-12">
+      <Image
+        src={heroPainting}
+        alt=""
+        widths={[768, heroPainting.width]}
+        sizes="(min-width: 768px) 704px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="absolute inset-0 h-full w-full object-cover object-bottom"
+      />
       <div
-        class="flex flex-col-reverse items-center text-center sm:text-left sm:items-start sm:flex-row gap-12 mb-12"
-      >
-        <img
-          class="h-28 w-28 cursor-pointer -rotate-2 rounded-lg border-2 border-neutral-200 p-2 shadow-lg transition-transform hover:-rotate-0 hover:scale-105 dark:border-neutral-800 dark:bg-neutral-900"
-          src={profile.src}
-          alt="Profile"
-        />
-        <p class="text-md max-w-md opacity-80 pb-12">
-          I work with founders and executives of businesses who are
-          experimenting with AI but want a professional in the room or to vet
-          their technology decisions. I work out where bespoke software will
-          leverage you most and when buying is better.
-        </p>
+        class="absolute inset-0 bg-neutral-950/45 dark:bg-neutral-950/55"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative px-6 pt-16 pb-44 text-center sm:pt-20 sm:pb-64">
+        <h1
+          class="font-serif text-[2.5rem] sm:text-6xl leading-[1.05] tracking-[-0.02em] text-neutral-50 mb-10"
+        >
+          Fractional CTO for<br />
+          <span class="whitespace-nowrap">Aussie companies</span>
+        </h1>
+        <div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href={calendarLink} class={heroPrimaryButton}>
+            Book a coffee chat
+            <ArrowRightIcon class="h-5 w-5" aria-hidden="true" />
+          </a>
+          <a href="https://ctodirectory.com/profile/jayden-harrod" class={heroSecondaryButton}>
+            Find me on the CTO Directory
+            <ArrowRightUpIcon class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
-    </section>
+    </div>
 
     <div
-      class="mt-16 mb-20 w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]"
+      id="positioning"
+      class="relative mx-4 -mt-16 flex flex-col items-center gap-6 rounded-2xl border border-neutral-900/10 bg-neutral-50 p-6 text-center shadow-[0_8px_24px_rgba(0,0,0,0.06)] sm:mx-12 sm:flex-row sm:text-left dark:border-white/10 dark:bg-neutral-900"
     >
-      <ul
-        class="flex items-center justify-center md:justify-start [&_li]:mx-8 [&_img]:max-w-none animate-infinite-scroll"
-      >
-        {
-          logos.map((logo) => (
-            <li>
-              <img
-                src={logo.src}
-                alt={logo.alt}
-                class:list={[
-                  "h-14 dark:grayscale dark:opacity-25 opacity-90 dark:hover:opacity-30",
-                  logo.invert && "dark:invert",
-                ]}
-              />
-            </li>
-          ))
-        }
-      </ul>
-      <ul
-        class="flex items-center justify-center md:justify-start [&_li]:mx-8 [&_img]:max-w-none animate-infinite-scroll"
-        aria-hidden="true"
-      >
-        {
-          logos.map((logo) => (
-            <li>
-              <img
-                src={logo.src}
-                alt={logo.alt}
-                class:list={[
-                  "h-14 dark:grayscale dark:opacity-25 opacity-90 dark:hover:opacity-30",
-                  logo.invert && "dark:invert",
-                ]}
-              />
-            </li>
-          ))
-        }
-      </ul>
+      <img
+        class="h-24 w-24 shrink-0 rounded-lg object-cover"
+        src={profile.src}
+        alt="Jayden Harrod"
+      />
+      <p class="text-neutral-600 dark:text-neutral-400">
+        I’ve led technology across healthtech, fintech, insurtech and
+        marketplaces, from founding teams to global squads. Working
+        fractionally lets me help more companies and stay current on AI, so I
+        only recommend what’s valuable.
+      </p>
     </div>
+
+    <ul
+      class="mt-16 grid grid-cols-3 items-center gap-x-6 gap-y-8 sm:grid-cols-6"
+      aria-label="Companies Jayden has worked with"
+    >
+      {
+        logos.map((logo) => (
+          <li class="flex justify-center">
+            <img
+              src={logo.src}
+              alt={logo.alt}
+              class:list={[
+                "w-full object-contain grayscale opacity-60 dark:opacity-50",
+                logo.height ?? "h-10",
+                logo.invert && "dark:invert",
+              ]}
+            />
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section
     id="transformation"
-    class="max-w-5xl mx-auto px-4 sm:px-10 py-12 sm:py-14 rounded-2xl bg-neutral-900 text-neutral-100 shadow-lg dark:border dark:border-neutral-800"
+    class="my-12 rounded-2xl bg-neutral-900 px-6 py-12 text-neutral-100 sm:px-10 sm:py-14 dark:border dark:border-white/10"
   >
-    <div class="grid md:grid-cols-2 gap-10 md:gap-14 items-center text-left">
+    <div class="grid items-center gap-10 text-left md:grid-cols-2 md:gap-14">
       <div>
-        <h2 class="text-3xl font-bold text-white dark:text-neutral-300 mb-4">
+        <h2 class="mb-4 text-3xl font-medium text-neutral-50">
           Your partnered technology team
         </h2>
-        <p class="text-lg text-neutral-300 dark:text-neutral-400">
-          Access to commercially minded, security-focused,
-          HealthTech-experienced software engineering talent without the
-          long-term commitments.
+        <p class="text-lg text-neutral-300">
+          Commercially minded, security-focused technology leadership without
+          the long-term commitment of a full-time hire
         </p>
       </div>
-      <ul class="space-y-4 text-neutral-200 dark:text-neutral-400">
-        <li class="flex items-start gap-3">
-          <span
-            class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-700 text-neutral-100 dark:bg-neutral-800 dark:text-neutral-300"
-            aria-hidden="true"
-          >
-            <svg
-              class="h-3.5 w-3.5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M5 13l4 4L19 7"></path>
-            </svg>
-          </span>
-          <span>Bespoke software aimed where it gives you the most leverage.</span>
-        </li>
-        <li class="flex items-start gap-3">
-          <span
-            class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-700 text-neutral-100 dark:bg-neutral-800 dark:text-neutral-300"
-            aria-hidden="true"
-          >
-            <svg
-              class="h-3.5 w-3.5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M5 13l4 4L19 7"></path>
-            </svg>
-          </span>
-          <span>A fractional CTO leading an outsourced delivery team.</span>
-        </li>
-        <li class="flex items-start gap-3">
-          <span
-            class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-700 text-neutral-100 dark:bg-neutral-800 dark:text-neutral-300"
-            aria-hidden="true"
-          >
-            <svg
-              class="h-3.5 w-3.5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M5 13l4 4L19 7"></path>
-            </svg>
-          </span>
-          <span>A deep understanding of clinician and practitioner workflows and needs.</span>
-        </li>
-        <li class="flex items-start gap-3">
-          <span
-            class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-700 text-neutral-100 dark:bg-neutral-800 dark:text-neutral-300"
-            aria-hidden="true"
-          >
-            <svg
-              class="h-3.5 w-3.5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M5 13l4 4L19 7"></path>
-            </svg>
-          </span>
-          <span>Integrations that work: Cliniko, Splose, Nookal, Halaxy, Xero, MYOB, and QuickBooks.</span>
-        </li>
+      <ul class="space-y-4 text-neutral-200">
+        {
+          partnerPoints.map((point) => (
+            <li class="flex items-start gap-3">
+              <span
+                class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-neutral-100"
+                aria-hidden="true"
+              >
+                <CheckIcon class="h-4 w-4" />
+              </span>
+              <span>{point}</span>
+            </li>
+          ))
+        }
       </ul>
     </div>
   </section>
 
-  <section id="method" class="max-w-5xl mx-auto px-4 py-16 text-center">
-    <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-16">
-      The Method
-    </h2>
-    <div class="grid md:grid-cols-3 gap-6">
+  <section id="method" class="py-12">
+    <h2 class:list={[sectionHeading, "mb-8"]}>The method</h2>
+    <ol class="grid gap-8 md:grid-cols-3 md:gap-6">
       {
         methodSteps.map((step, i) => (
-          <div
-            class:list={[
-              "rounded-xl border border-t-4 p-6 shadow-sm transition-transform duration-200 hover:-translate-y-1",
-              i % 2 === 0 ? "hover:-rotate-1" : "hover:rotate-1",
-              methodCardStyle,
-            ]}
-          >
-            <div
-              class:list={[
-                "mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full text-xl font-bold",
-                methodBadgeStyle,
-              ]}
+          <li class="relative ps-12 md:ps-0 md:pt-12">
+            <span
+              class="absolute start-0 top-0 flex h-8 w-8 items-center justify-center rounded-full border border-accent font-mono text-sm text-accent"
               aria-hidden="true"
             >
               {i + 1}
-            </div>
-            <h3 class="text-xl font-semibold mb-4 text-neutral-800 dark:text-neutral-300">
-              <span class="sr-only">{i + 1}. </span>{step.title}
+            </span>
+            {i < methodSteps.length - 1 && (
+              <span
+                class="absolute start-4 top-10 -bottom-6 border-s border-dashed border-accent md:start-10 md:top-4 md:bottom-auto md:-end-4 md:border-s-0 md:border-t"
+                aria-hidden="true"
+              />
+            )}
+            <h3 class="mb-1 text-xl font-medium text-neutral-900 dark:text-neutral-100">
+              <span class="sr-only">Step {i + 1}: </span>
+              {step.title}
             </h3>
             <p class="text-neutral-600 dark:text-neutral-400">{step.body}</p>
-          </div>
+          </li>
         ))
       }
-    </div>
+    </ol>
   </section>
 
-  <section
-    id="who-its-for"
-    class="max-w-5xl mx-auto px-4 py-20 text-center rounded-lg"
-  >
-    <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-16">
-      Who This Is For
-    </h2>
-
-    <div class="grid md:grid-cols-3 gap-6">
+  <section id="who-its-for" class="py-12">
+    <h2 class:list={[sectionHeading, "mb-4"]}>Who this is for</h2>
+    <p class="mb-8 max-w-xl text-lg text-neutral-600 dark:text-neutral-400">
+      {whoSummary}
+    </p>
+    <ul class="grid gap-x-12 gap-y-8 sm:grid-cols-2">
       {
-        whoCards.map((card, i) => (
-          <div
-            class:list={[
-              "rounded-xl border border-t-4 p-6 shadow-sm transition-transform duration-200 hover:-translate-y-1 dark:grayscale",
-              i % 2 === 0 ? "hover:-rotate-1" : "hover:rotate-1",
-              card.accent.card,
-            ]}
-          >
-            <div
-              class:list={[
-                "mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full text-2xl",
-                card.accent.badge,
-              ]}
+        whoItems.map(({ Icon, title, body }) => (
+          <li class="flex gap-4">
+            <Icon
+              class="mt-0.5 h-5 w-5 shrink-0 text-neutral-500 dark:text-neutral-400"
               aria-hidden="true"
-            >
-              {card.emoji}
+            />
+            <div>
+              <h3 class="font-medium text-neutral-900 dark:text-neutral-100">{title}</h3>
+              <p class="mt-1 text-neutral-600 dark:text-neutral-400">{body}</p>
             </div>
-            <h3
-              class:list={[
-                "text-xl font-semibold mb-4 md:max-lg:min-h-14",
-                card.accent.title,
-              ]}
-            >
-              {card.title}
-            </h3>
-            <p class="text-neutral-600 dark:text-neutral-400">{card.body}</p>
-          </div>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </section>
 
-  <section
-    id="how-its-done"
-    class="max-w-5xl mx-auto px-4 py-20 text-center rounded-lg"
-  >
-    <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-16">
-      How It's Done
-    </h2>
-
-    <div class="grid md:grid-cols-3 gap-6">
+  <section id="how-its-done" class="py-12">
+    <h2 class:list={[sectionHeading, "mb-8"]}>How it’s done</h2>
+    <ul class="grid gap-x-12 gap-y-8 sm:grid-cols-2">
       {
-        howCards.map((card, i) => (
-          <div
-            class:list={[
-              "rounded-xl border border-t-4 p-6 shadow-sm transition-transform duration-200 hover:-translate-y-1 dark:grayscale",
-              i % 2 === 0 ? "hover:-rotate-1" : "hover:rotate-1",
-              card.accent.card,
-            ]}
-          >
-            <div
-              class:list={[
-                "mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full text-2xl",
-                card.accent.badge,
-              ]}
+        howItems.map(({ Icon, title, body }) => (
+          <li class="flex gap-4">
+            <Icon
+              class="mt-0.5 h-5 w-5 shrink-0 text-neutral-500 dark:text-neutral-400"
               aria-hidden="true"
-            >
-              {card.emoji}
+            />
+            <div>
+              <h3 class="font-medium text-neutral-900 dark:text-neutral-100">{title}</h3>
+              <p class="mt-1 text-neutral-600 dark:text-neutral-400">{body}</p>
             </div>
-            <h3
-              class:list={[
-                "text-xl font-semibold mb-4 md:max-lg:min-h-14",
-                card.accent.title,
-              ]}
-            >
-              {card.title}
-            </h3>
-            <p class="text-neutral-600 dark:text-neutral-400">{card.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="results" class="py-12">
+    <h2 class:list={[sectionHeading, "mb-8"]}>Results</h2>
+    <dl
+      class="grid gap-px overflow-hidden rounded-2xl border border-neutral-900/10 bg-neutral-900/10 sm:grid-cols-2 dark:border-white/10 dark:bg-white/10"
+    >
+      {
+        headlineResults.map((result) => (
+          <div class="flex flex-col-reverse bg-neutral-50 p-6 dark:bg-neutral-900">
+            <dt class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">{result.label}</dt>
+            <dd class="font-serif text-4xl leading-none text-neutral-900 [font-variant-numeric:tabular-nums] sm:text-5xl dark:text-neutral-100">
+              {result.figure}
+            </dd>
           </div>
         ))
       }
-    </div>
+    </dl>
+    <ul class="mt-8 space-y-3">
+      {
+        moreResults.map((result) => (
+          <li class="flex gap-3 text-neutral-600 dark:text-neutral-400">
+            <CheckIcon
+              class="mt-0.5 h-5 w-5 shrink-0 text-neutral-500 dark:text-neutral-400"
+              aria-hidden="true"
+            />
+            {result}
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
-  <section id="proof" class="max-w-4xl mx-auto px-4 py-16">
-    <h2
-      class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-12 text-center"
-    >
-      What Others Say
-    </h2>
-
-    <div
-      data-carousel
-      class="relative"
-      role="region"
-      aria-roledescription="carousel"
-      aria-label="Testimonials"
-    >
-      <div
-        data-carousel-track
-        class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
+  <section id="proof" class="py-12">
+    <h2 class:list={[sectionHeading, "mb-8"]}>What clients say</h2>
+    <div class="divide-y divide-neutral-900/10 dark:divide-white/10">
       {
-        testimonials.map((testimonial, i) => (
-          <div
-            data-carousel-slide
-            class="flex flex-col items-center text-center w-full shrink-0 snap-center px-4 sm:px-16"
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${i + 1} of ${testimonials.length}`}
-          >
-            {testimonial.image ? (
+        testimonials.map((testimonial) => (
+          <figure class="py-10 first:pt-0 last:pb-0">
+            <blockquote class="text-lg text-neutral-700 dark:text-neutral-300">
+              <p>“{testimonial.text}”</p>
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-4">
               <img
                 src={testimonial.image.src}
-                alt={testimonial.name}
-                class="w-24 h-24 rounded-full mb-4 object-cover"
+                alt=""
+                class="h-12 w-12 rounded-full object-cover"
               />
-            ) : (
-              <div
-                class="w-24 h-24 rounded-full mb-4 flex items-center justify-center text-2xl font-semibold bg-neutral-200 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400"
-                aria-hidden="true"
-              >
-                {testimonial.name
-                  .split(" ")
-                  .map((n) => n[0])
-                  .join("")}
+              <div>
+                <div class="font-medium text-neutral-900 dark:text-neutral-100">
+                  {testimonial.name}
+                </div>
+                <div class="text-sm text-neutral-500 dark:text-neutral-400">
+                  {testimonial.title}
+                </div>
               </div>
-            )}
-            <blockquote class="text-neutral-600 dark:text-neutral-400 mb-4">
-              {testimonial.text}
-            </blockquote>
-            <cite class="not-italic">
-              <div class="font-semibold text-neutral-800 dark:text-neutral-400">
-                {testimonial.name}
-              </div>
-              <div class="text-neutral-600 dark:text-neutral-500">
-                {testimonial.title}
-              </div>
-            </cite>
-          </div>
+            </figcaption>
+          </figure>
         ))
       }
-      </div>
-
-      <button
-        type="button"
-        data-carousel-prev
-        aria-label="Previous testimonial"
-        class="hidden sm:flex absolute left-0 top-12 h-10 w-10 items-center justify-center rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-      >
-        ‹
-      </button>
-      <button
-        type="button"
-        data-carousel-next
-        aria-label="Next testimonial"
-        class="hidden sm:flex absolute right-0 top-12 h-10 w-10 items-center justify-center rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-      >
-        ›
-      </button>
-
-      <div class="mt-8 flex justify-center gap-2">
-        {
-          testimonials.map((testimonial, i) => (
-            <button
-              type="button"
-              data-carousel-dot
-              aria-label={`Show testimonial from ${testimonial.name}`}
-              class="h-2.5 w-2.5 rounded-full bg-neutral-300 dark:bg-neutral-700 aria-[current=true]:bg-neutral-700 dark:aria-[current=true]:bg-neutral-300"
-              aria-current={i === 0 ? "true" : "false"}
-            />
-          ))
-        }
-      </div>
     </div>
   </section>
 
-  <section id="cta" class="max-w-4xl mx-auto px-4 py-48 text-center">
-    <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-400 mb-6">
-      Ready to make technology<br />
-      <span class="whitespace-nowrap">your competitive edge?</span>
-    </h2>
-    <p class="text-lg text-neutral-600 dark:text-neutral-400 mb-8">
-      All discussions are free until we agree on the best plan for you.
+  <section id="cta" class="py-24 text-center">
+    <h2 class:list={[sectionHeading, "mb-4"]}>Start with a coffee chat</h2>
+    <p class="mb-8 text-lg text-neutral-600 dark:text-neutral-400">
+      All discussions are free until we agree on the best plan for you
     </p>
-
-    <a
-      href={calendarLink}
-      class="inline-flex items-center gap-2 rounded-lg font-semibold bg-neutral-900 text-white shadow-lg ring-1 ring-neutral-900/10 transition hover:-translate-y-0.5 hover:bg-neutral-700 hover:shadow-xl dark:bg-neutral-100 dark:text-neutral-900 dark:ring-white/20 dark:hover:bg-white px-10 py-5 text-xl mb-4"
-    >
+    <a href={calendarLink} class={primaryButton}>
       Book a coffee chat
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        class="h-5 w-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        aria-hidden="true"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2.5"
-          d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-      </svg>
+      <ArrowRightIcon class="h-5 w-5" aria-hidden="true" />
     </a>
-    <p class="text-sm text-neutral-500 dark:text-neutral-500">
-      Limited Avaliability.
-    </p>
   </section>
 </PageLayout>
-
-<script>
-  function initCarousels() {
-    document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((root) => {
-      const track = root.querySelector<HTMLElement>("[data-carousel-track]");
-      const slides = Array.from(
-        root.querySelectorAll<HTMLElement>("[data-carousel-slide]"),
-      );
-      const dots = Array.from(
-        root.querySelectorAll<HTMLElement>("[data-carousel-dot]"),
-      );
-      if (!track || slides.length === 0) return;
-
-      const current = () => Math.round(track.scrollLeft / track.clientWidth);
-      const goTo = (i: number) => {
-        const n = (i + slides.length) % slides.length;
-        track.scrollTo({ left: n * track.clientWidth, behavior: "smooth" });
-      };
-
-      root
-        .querySelector("[data-carousel-prev]")
-        ?.addEventListener("click", () => goTo(current() - 1));
-      root
-        .querySelector("[data-carousel-next]")
-        ?.addEventListener("click", () => goTo(current() + 1));
-      dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
-
-      track.addEventListener(
-        "scroll",
-        () => {
-          const c = current();
-          dots.forEach((d, i) =>
-            d.setAttribute("aria-current", String(i === c)),
-          );
-        },
-        { passive: true },
-      );
-    });
-  }
-
-  document.addEventListener("astro:page-load", initCarousels);
-</script>

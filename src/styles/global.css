@@ -3,30 +3,36 @@
 @layer base {
 	:root {
 		color-scheme: light;
-		--theme-bg: #eeeff1;
-		--theme-link: #444d44;
-		--theme-text: #565f5e;
-		--theme-accent: #444d44;
-		--theme-accent-2: #4a514f;
-		--theme-quote: #2c3e2d;
-		--theme-menu-bg: hsl(0, 0%, 100%);
-		--theme-quote: 351deg 66% 48%;
+		/* Accent sampled from the paintings: shaded earth on the billabong bank
+		   (about-painting), dark enough for 5.2:1 on the page */
+		--theme-bg: #f7f4ee;
+		--theme-link: #806143;
+		--theme-text: #58544f;
+		--theme-accent: #806143;
+		--theme-accent-2: #1c1b19;
+		--theme-menu-bg: #fdfbf7;
+		--theme-quote: 29deg 32% 38%;
 	}
 
 	:root.dark {
 		color-scheme: dark;
-		--theme-bg: #111112;
-		--theme-link: #707384;
-		--theme-text: #838383;
-		--theme-accent: #bec2cd;
-		--theme-accent-2: #b5b5b5;
-		--theme-quote: #dadada;
-		--theme-menu-bg: rgb(29 31 33 / 0.85);
-		--theme-quote: 102deg 100% 86%;
+		/* Sunlit dirt track in the hero painting, 9.5:1 on the page */
+		--theme-bg: #161513;
+		--theme-link: #d9b58c;
+		--theme-text: #aaa398;
+		--theme-accent: #d9b58c;
+		--theme-accent-2: #efe9de;
+		--theme-menu-bg: rgb(28 26 24 / 0.96);
+		--theme-quote: 32deg 50% 70%;
 	}
 
 	html {
 		@apply h-full scroll-smooth overflow-y-scroll;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--theme-accent);
+		outline-offset: 2px;
 	}
 
 	html body {
@@ -35,4 +41,5 @@
 }
 
 @tailwind components;
+
 @tailwind utilities;

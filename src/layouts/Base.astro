@@ -13,7 +13,13 @@ interface Props {
 }
 
 const {
-	meta: { title, description = siteConfig.description, ogImage, articleDate },
+	meta: {
+		title,
+		brandFirst,
+		description = siteConfig.description,
+		ogImage,
+		articleDate,
+	},
 } = Astro.props;
 ---
 
@@ -21,6 +27,7 @@ const {
   <head>
     <BaseHead
       title={title}
+      brandFirst={brandFirst}
       description={description}
       ogImage={ogImage}
       articleDate={articleDate}
@@ -29,21 +36,10 @@ const {
   </head>
   <body>
     <div class="min-h-screen w-full relative">
-      <div
-        class:list={[
-          "absolute inset-0 z-0",
-          "[background-image:linear-gradient(to_right,rgb(226_232_240/_0.5)_1px,transparent_1px),linear-gradient(to_bottom,rgb(226_232_240/_0.5)_1px,transparent_1px)]",
-          "dark:[background-image:linear-gradient(to_right,rgb(51_65_85/_0.1)_1px,transparent_1px),linear-gradient(to_bottom,rgb(51_65_85/_0.1)_1px,transparent_1px)]",
-          "[background-size:15px_15px]",
-          "[mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_60%,transparent_100%)]",
-          "[-webkit-mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_60%,transparent_100%)]",
-        ]}
-      >
-      </div>
       <ThemeProvider />
       <SkipLink />
       <Header />
-      <main id="main" class="relative px-4 sm:0">
+      <main id="main" class="relative px-4 sm:px-0">
         <slot />
       </main>
       <Footer />

@@ -1,6 +1,8 @@
 ---
 import ThemeToggle from "../ThemeToggle.astro";
 import { MENU_LINKS } from "@/data/constants";
+import MenuIcon from "remixicon/icons/System/menu-line.svg";
+import CloseIcon from "remixicon/icons/System/close-line.svg";
 const url = new URL(Astro.request.url);
 ---
 
@@ -24,27 +26,47 @@ const url = new URL(Astro.request.url);
     menuButtonEl.addEventListener("click", toggleMobileMenu);
   });
 
+  // The header persists across view transitions, so the aria-current it was
+  // rendered with goes stale. Recompute it from the URL after every swap.
+  const normalise = (path: string) => path.replace(/\/+$/, "") || "/";
+
+  function markCurrentLink() {
+    const current = normalise(window.location.pathname);
+    document
+      .querySelectorAll<HTMLAnchorElement>("#navigation-menu a")
+      .forEach((link) => {
+        if (normalise(new URL(link.href).pathname) === current) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+  }
+
+  markCurrentLink();
+
   document.addEventListener("astro:after-swap", () => {
+    markCurrentLink();
     if (menuOpen) toggleMobileMenu();
   });
 </script>
 
 <header
   id="main-header"
-  class="group relative mt-0 sm:mt-6 mb-6 sm:mb-14 md:-mx-6 pl-4 pr-6 flex items-center justify-between bg-white/75 dark:bg-neutral-900/75 pt-2 pb-5 sm:rounded-xl rounded-none border border-b-2 border-gray-200 border-b-neutral-300 dark:border-neutral-800 dark:border-b-neutral-950 shadow-[0_10px_20px_-6px_rgba(0,0,0,0.12),0_2px_4px_rgba(0,0,0,0.05)] dark:shadow-[0_12px_24px_-6px_rgba(0,0,0,0.45),0_2px_4px_rgba(0,0,0,0.25)]"
+  class="group relative mb-6 flex h-16 items-center justify-between px-4 sm:mt-6 sm:mb-8 sm:px-0"
   transition:persist
 >
   <ThemeToggle />
   <nav
     id="navigation-menu"
-    class="absolute -inset-x-4 top-[76px] hidden sm:border-b-0 border-b-2 dark:border-b-0 flex-col items-start gap-y-4 bg-[--theme-menu-bg] py-4 text-xl backdrop-blur group-[.menu-open]:z-50 group-[.menu-open]:flex sm:static sm:z-auto sm:ml-4 sm:mt-1 sm:flex sm:flex-row sm:items-center sm:items-baseline sm:bg-transparent sm:py-0 sm:text-base sm:text-inherit sm:shadow-none sm:backdrop-blur-none"
+    class="absolute inset-x-4 top-16 hidden flex-col items-start gap-y-1 rounded-xl border border-neutral-900/10 bg-[--theme-menu-bg] py-2 text-xl shadow-[0_8px_24px_rgba(0,0,0,0.06)] group-[.menu-open]:z-50 group-[.menu-open]:flex dark:border-white/10 sm:static sm:z-auto sm:flex sm:flex-row sm:items-center sm:gap-x-8 sm:rounded-none sm:border-0 sm:bg-transparent sm:py-0 sm:text-base sm:shadow-none"
     aria-label="Main menu"
   >
     {
       MENU_LINKS.map((link) => (
         <a
           href={link.path}
-          class="px-8 py-4 sm:mt-2 leading-none text-neutral-500 dark:text-neutral-400 no-underline hover:text-neutral-500 dark:hover:text-neutral-300 sm:px-4 sm:py-0"
+          class="w-full px-6 py-4 leading-none text-neutral-600 no-underline underline-offset-8 decoration-2 decoration-accent transition-colors hover:text-neutral-900 aria-[current=page]:text-neutral-900 aria-[current=page]:underline dark:text-neutral-400 dark:hover:text-neutral-100 dark:aria-[current=page]:text-neutral-100 sm:w-auto sm:px-0 sm:py-0"
           aria-current={url.pathname === link.path ? "page" : false}
           data-astro-prefetch
         >
@@ -55,44 +77,23 @@ const url = new URL(Astro.request.url);
   </nav>
   <button
     id="toggle-navigation-menu"
-    class="group relative ms-2 h-10 w-10 top-[6px] transition-all sm:invisible sm:hidden"
+    class="group relative ms-2 h-10 w-10 sm:invisible sm:hidden"
     type="button"
     aria-label="Open main menu"
     aria-expanded="false"
     aria-haspopup="menu"
   >
-    <svg
+    <MenuIcon
       id="line-svg"
-      class="absolute start-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 transition-all group-aria-expanded:scale-0 group-aria-expanded:opacity-0"
+      class="absolute start-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 transition-[transform,opacity] group-aria-expanded:scale-0 group-aria-expanded:opacity-0"
       aria-hidden="true"
       focusable="false"
-      xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke-width="1.5"
-      stroke="currentColor"
-    >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        d="M3.75 9h16.5m-16.5 6.75h16.5"></path>
-    </svg>
-    <svg
+    />
+    <CloseIcon
       id="cross-svg"
-      class="absolute start-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 scale-0 text-accent opacity-0 transition-all group-aria-expanded:scale-100 group-aria-expanded:opacity-100"
-      class="text-accent"
+      class="absolute start-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 scale-0 text-accent opacity-0 transition-[transform,opacity] group-aria-expanded:scale-100 group-aria-expanded:opacity-100"
       aria-hidden="true"
       focusable="false"
-      xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke-width="1.5"
-      stroke="currentColor"
-    >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        d="M6 18L18 6M6 6l12 12"></path>
-    </svg>
+    />
   </button>
 </header>

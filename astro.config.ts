@@ -6,8 +6,7 @@ import type { RemarkPlugins } from "astro";
 
 // https://astro.build/config
 export default defineConfig({
-  // ! Please remember to replace the following site property with your own domain
-  site: "https://astro-theme-cactus.netlify.app/",
+  site: "https://jaydenharrod.com/",
   markdown: {
     remarkPlugins: [remarkUnwrapImages] as RemarkPlugins,
     shikiConfig: {
@@ -19,6 +18,9 @@ export default defineConfig({
     mdx({}),
     sitemap(),
   ],
+  redirects: {
+    "/projects": "/studies",
+  },
   prefetch: true,
   compressHTML: true,
   vite: {

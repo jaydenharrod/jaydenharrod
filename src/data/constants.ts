@@ -8,8 +8,8 @@ export const MENU_LINKS = [
 		path: "/about/",
 	},
 	{
-		title: "Projects",
-		path: "/projects/",
+		title: "Studies",
+		path: "/studies/",
 	},
 	{
 		title: "Gear",
@@ -19,7 +19,6 @@ export const MENU_LINKS = [
 
 export const SOCIAL_LINKS = {
 	github: "https://www.github.com/jaydenharrod",
-	medium: "https://medium.com/@JaydenHarrod",
 	youtube: "https://www.youtube.com/jaydenharrod",
 	linkedin: "https://www.linkedin.com/in/jaydenharrod/",
 };

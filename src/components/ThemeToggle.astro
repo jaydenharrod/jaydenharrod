@@ -29,24 +29,41 @@
   }
 
   customElements.define("theme-toggle", ThemeToggle);
+
+  // Press "D" anywhere to toggle the theme. Clicking the button keeps the
+  // theme-change event and aria-pressed in one code path. Module scripts run
+  // once, so this listener survives client-side page transitions.
+  const isTypingTarget = (target: EventTarget | null) =>
+    target instanceof HTMLElement &&
+    (target.isContentEditable ||
+      ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key.toLowerCase() !== "d") return;
+    if (e.repeat || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isTypingTarget(e.target)) return;
+    document.getElementById("toggle-theme")?.click();
+  });
 </script>
 
-<theme-toggle class="ms-2 sm:ms-4">
+<theme-toggle>
   <button
     type="button"
     id="toggle-theme"
-    class="relative flex transform items-center transition-transform hover:-rotate-12"
-    aria-label="Toggle Dark Mode"
+    class="relative flex h-10 items-center transition-opacity hover:opacity-70"
+    aria-label="Toggle dark mode"
+    aria-keyshortcuts="D"
+    title="Toggle dark mode (D)"
   >
-    <svg class="h-10 w-6">
-      <g
-        id="SvgjsG1292"
-        transform="matrix(2, 0, 0, 2, 0, 0)"
-        fill="var(--theme-accent)"
-        ><path
-          d="M3.66 7.76 l3 0 l0 7.24 c0 3.14 -2.44 5.1 -5.4 5.1 c-0.22 0 -0.4 0 -0.5 -0.02 s-0.24 -0.06 -0.38 -0.08 l0 -2.78 c0.26 0.06 0.54 0.1 0.8 0.1 c1.54 0 2.48 -0.72 2.48 -2.32 l0 -7.24 z"
-        ></path></g
-      >
+    <svg
+      class="h-6 w-3 text-neutral-900 dark:text-neutral-50"
+      viewBox="0.38 7.76 6.28 12.34"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        d="M3.66 7.76 l3 0 l0 7.24 c0 3.14 -2.44 5.1 -5.4 5.1 c-0.22 0 -0.4 0 -0.5 -0.02 s-0.24 -0.06 -0.38 -0.08 l0 -2.78 c0.26 0.06 0.54 0.1 0.8 0.1 c1.54 0 2.48 -0.72 2.48 -2.32 l0 -7.24 z"
+      ></path>
     </svg>
   </button>
 </theme-toggle>

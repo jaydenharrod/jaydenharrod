@@ -2,12 +2,14 @@
 import PageLayout from "@/layouts/Base";
 
 const meta = {
-	title: "Oops! You found a missing page!",
-	description: "Oops! It looks like this page is lost in space!",
+	title: "Page not found",
+	description: "This page doesn’t exist",
 };
 ---
 
 <PageLayout meta={meta}>
-	<h1 class="title mb-6">404 | Oops something went wrong</h1>
-	<p class="mb-8">Please use the navigation to find your way back</p>
+	<h1 class="title mb-4">Page not found</h1>
+	<p class="mb-8">
+		This page doesn’t exist or has moved. <a class="cactus-link" href="/">Go to the home page</a>
+	</p>
 </PageLayout>

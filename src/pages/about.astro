@@ -1,5 +1,6 @@
 ---
 import PageLayout from "@/layouts/Base";
+import PageBanner from "@/components/PageBanner";
 import { Image } from "astro:assets";
 import {
 	Javascript,
@@ -12,7 +13,7 @@ import {
 import backpack from "../../public/backpack.jpeg";
 import climbing from "../../public/climbing.jpeg";
 import toastie from "../../public/toastie.jpeg";
-import aboutBackground from "../../public/about-bg.png";
+import aboutBackground from "../../public/about-painting.jpeg";
 
 const js = { name: "JavaScript", Icon: Javascript };
 const ts = { name: "TypeScript", Icon: Typescript };
@@ -22,7 +23,7 @@ const rails = { name: "Ruby on Rails", Icon: Rubyonrails };
 const dotnet = { name: ".NET", Icon: Dotnet };
 
 const cv = [
-	{ role: "Fractional CTO", company: "Twellve", href: "https://twellve.com/", tech: [], current: true },
+	{ role: "Founder & Principal Consultant", company: "Twellve", href: "https://twellve.com/", tech: [], current: true },
 	{ role: "Senior Software Engineer", company: "Clinic Mastery", href: "https://clinicmastery.com/", tech: [js, ts, react, php] },
 	{ role: "Senior Software Engineer", company: "Covidence", href: "https://covidence.org/", tech: [js, ts, react, rails] },
 	{ role: "Senior Software Engineer", company: "Camplify", href: "https://camplify.com/", tech: [js, ts, react, rails] },
@@ -32,91 +33,72 @@ const cv = [
 	{ role: "Software Engineer", company: "Digivizer", href: "https://digivizer.com/", tech: [js, react, rails] },
 ];
 
-const creatorFor = [
-	{ name: "Microsoft", href: "/about/" },
-	{ name: "Lenovo", href: "/about/" },
-	{ name: "YouTube", href: "/about/" },
-];
+const creatorFor = ["Microsoft", "Lenovo", "YouTube"];
 
 const cardStyle =
-	"rounded-xl border border-t-4 border-neutral-200 border-t-neutral-300 bg-neutral-50 p-6 sm:p-8 shadow-sm dark:border-neutral-800 dark:border-t-neutral-700 dark:bg-neutral-900/40";
+	"rounded-2xl border border-neutral-900/10 bg-neutral-50 p-6 sm:p-8 dark:border-white/10 dark:bg-neutral-900/60";
+
+const photos = [
+	{ src: backpack, alt: "Green backpack on a wooden bench above an alpine meadow" },
+	{ src: climbing, alt: "Jayden scrambling up a rocky coastal headland" },
+	{ src: toastie, alt: "Coffee and a toastie on an outdoor café table" },
+];
 ---
 
 <PageLayout meta={{ title: "About" }}>
-  <section
-    class="relative sm:-mt-6 mt-6 overflow-hidden mx-auto text-center pb-6 transition hover:filter-none dark:hover:grayscale-0 dark:grayscale"
-  >
-    <div class="relative cursor-crosshair h-[320px]">
-      <div
-        class="absolute inset-0 sm:rounded-xl rounded-none shadow-md border dark:border-neutral-600 border-neutral-200"
-      >
-        <img
-          src={aboutBackground.src}
-          alt="Hero Background"
-          class="h-full w-full object-cover cursor-grab sm:rounded-xl rounded-none"
-        />
+  <PageBanner
+    image={aboutBackground}
+    title="About"
+  />
 
-        <div
-          class="absolute inset-0 sm:rounded-xl rounded-none dark:bg-black/40 bg-gradient-to-b from-sky-900/40 to-yellow-700/40"
-        >
-        </div>
-      </div>
-
-      <div
-        class="relative z-10 flex flex-col items-center justify-center h-full px-4"
-      >
-        <h1
-          class="title text-6xl shadow-sm font-extrabold dark:text-neutral-100/80 text-neutral-100 mb-4"
-        >
-          About
-        </h1>
-        <h2
-          class="mb-8 text-3xl shadow-sm font-medium text-neutral-100 dark:text-neutral-100/80"
-        >
-          Strategic Technologist
-        </h2>
-      </div>
-    </div>
-  </section>
-  <section class="max-w-4xl mx-auto px-4 sm:px-0 mt-6 space-y-6">
+  <section class="mx-auto max-w-4xl space-y-6">
     <div class={cardStyle}>
-      <h2 class="title mb-6 text-2xl dark:text-neutral-300">About</h2>
-
-      <div class="space-y-4 text-neutral-700 dark:text-neutral-400">
+      <h2 class="title mb-4 text-2xl">Background</h2>
+      <div class="max-w-prose space-y-4 text-neutral-600 dark:text-neutral-400">
         <p>
-          I'm an Australian-based technologist with 10 years of experience in
-          digital marketing and 10 years of experience in software design and
-          development. I now operate independently, focused on helping
-          founder-led companies scale.
+          I’ve worked across healthtech, fintech, insurtech, marketplaces and
+          startups. I’ve led transformations from outsourced to in-house, and
+          from domestic to global.
+        </p>
+        <p>
+          I’ve hired founding teams, managed single cross-functional pods,
+          scaled multiple squads, and set operational and delivery standards
+          across globally distributed teams.
+        </p>
+        <p>
+          I’ve built most kinds of product: SaaS, marketplaces and real-time
+          white-labelled betting platforms, while holding high standards
+          across performance, security, culture and business outcomes.
+        </p>
+        <p>
+          I choose to work as a fractional or interim CTO so I can work with
+          more companies, and keep the space to stay on top of current AI
+          innovation and only recommend what’s valuable.
         </p>
       </div>
     </div>
 
     <div class={cardStyle}>
-      <h2 class="title mb-8 text-2xl dark:text-neutral-300">CV</h2>
+      <h2 class="title mb-6 text-2xl">CV</h2>
 
-      <ol class="relative ms-2 border-s border-neutral-300 dark:border-neutral-700 space-y-7">
+      <ol class="relative ms-2 space-y-6 border-s border-dashed border-accent">
         {
           cv.map((item) => (
-            <li class="ms-6 relative">
+            <li class="relative ms-6">
               <span
                 class:list={[
                   "absolute -start-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-neutral-50 dark:border-neutral-900",
-                  item.current
-                    ? "bg-neutral-800 dark:bg-neutral-200 ring-4 ring-neutral-300 dark:ring-neutral-700"
-                    : "bg-neutral-400 dark:bg-neutral-600",
+                  item.current ? "bg-accent" : "bg-neutral-300 dark:bg-neutral-600",
                 ]}
               />
               <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-300">
+                  <h3 class="text-lg font-medium text-neutral-900 dark:text-neutral-100">
                     <a class="cactus-link" target="_blank" rel="noopener" href={item.href}>
                       {item.company}
                     </a>
                     {item.current && (
-                      <span class="ms-2 align-middle rounded-full bg-neutral-800 px-2 py-0.5 text-xs font-medium text-neutral-100 dark:bg-neutral-200 dark:text-neutral-900">
-                        Now
-                      </span>
+                      <span class="ms-2 align-middle text-sm font-normal text-accent">Now</span>
                     )}
                   </h3>
                   <p class="text-sm text-neutral-600 dark:text-neutral-400">
@@ -124,7 +106,7 @@ const cardStyle =
                   </p>
                 </div>
                 {item.tech.length > 0 && (
-                  <ul class="flex items-center gap-2 text-neutral-600 dark:text-neutral-400">
+                  <ul class="flex items-center gap-2 text-neutral-500 dark:text-neutral-400">
                     {item.tech.map(({ name, Icon }) => (
                       <li title={name}>
                         <Icon class="h-5 w-5" aria-label={name} />
@@ -136,25 +118,18 @@ const cardStyle =
             </li>
           ))
         }
-        <li class="ms-6 relative">
+        <li class="relative ms-6">
           <span
-            class="absolute -start-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-neutral-50 bg-neutral-400 dark:border-neutral-900 dark:bg-neutral-600"
+            class="absolute -start-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-neutral-50 bg-neutral-300 dark:border-neutral-900 dark:bg-neutral-600"
           />
-          <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-300">
-            Content Creator
+          <h3 class="text-lg font-medium text-neutral-900 dark:text-neutral-100">
+            Content creator
           </h3>
           <ul class="mt-2 flex flex-wrap gap-2">
             {
-              creatorFor.map((c) => (
-                <li>
-                  <a
-                    class="inline-block rounded-full border border-neutral-300 bg-white px-3 py-1 text-sm text-neutral-700 hover:underline dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
-                    target="_blank"
-                    rel="noopener"
-                    href={c.href}
-                  >
-                    {c.name}
-                  </a>
+              creatorFor.map((name) => (
+                <li class="rounded-md border border-neutral-900/10 px-2 py-0.5 text-sm text-neutral-600 dark:border-white/10 dark:text-neutral-400">
+                  {name}
                 </li>
               ))
             }
@@ -163,45 +138,18 @@ const cardStyle =
       </ol>
     </div>
   </section>
-  <div class="mt-12 pb-12 flex justify-center gap-4">
-    <div
-      class="-rotate-2 rounded-lg border dark:grayscale dark:hover:filter-none border-gray-300 px-2 pb-2 pt-2 shadow-md transition-transform hover:rotate-2 dark:border-neutral-800 dark:bg-neutral-900"
-    >
-      <div
-        class="w-full max-w-52 max-h-52 h-full aspect-square sm:max-w-[13rem]"
-      >
-        <Image
-          class="h-full w-full object-cover cursor-grab rounded-sm dark:opacity-70 border dark:border-neutral-400"
-          src={backpack}
-          alt="Profile Image"
-        />
-      </div>
-    </div>
-    <div
-      class="rounded-lg border dark:grayscale dark:hover:filter-none border-gray-300 px-2 pb-2 pt-2 shadow-md transition-transform hover:-rotate-2 dark:border-neutral-800 dark:bg-neutral-900"
-    >
-      <div
-        class="w-full max-w-52 max-h-52 h-full aspect-square sm:max-w-[13rem]"
-      >
-        <Image
-          class="h-full w-full object-cover cursor-grab rounded-sm dark:opacity-70 border dark:border-neutral-400"
-          src={climbing}
-          alt="Profile Image"
-        />
-      </div>
-    </div>
-    <div
-      class="rotate-2 rounded-lg border dark:grayscale dark:hover:filter-none border-gray-300 px-2 pb-2 pt-2 shadow-md transition-transform hover:-rotate-2 dark:border-neutral-800 dark:bg-neutral-900"
-    >
-      <div
-        class="w-full max-w-52 max-h-52 h-full aspect-square sm:max-w-[13rem]"
-      >
-        <Image
-          class="h-full w-full object-cover cursor-grab rounded-sm dark:opacity-70 border dark:border-neutral-400"
-          src={toastie}
-          alt="Profile Image"
-        />
-      </div>
-    </div>
-  </div>
+
+  <ul class="mx-auto mt-12 grid max-w-2xl grid-cols-3 gap-4 pb-12">
+    {
+      photos.map((photo) => (
+        <li class="rounded-xl border border-neutral-900/10 bg-neutral-50 p-2 shadow-sm dark:border-white/10 dark:bg-neutral-900">
+          <Image
+            class="aspect-square h-full w-full rounded object-cover"
+            src={photo.src}
+            alt={photo.alt}
+          />
+        </li>
+      ))
+    }
+  </ul>
 </PageLayout>

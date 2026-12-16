@@ -22,21 +22,21 @@ interface Props {
 const { page } = Astro.props;
 
 const meta = {
-	title: "Posts",
-	description: "A collection of posts by me for an Asto starter theme",
+	title: page.currentPage > 1 ? `Posts – Page ${page.currentPage}` : "Posts",
+	description: "Posts by Jayden Harrod",
 };
 
 const paginationProps = {
 	...(page.url.prev && {
 		prevUrl: {
 			url: page.url.prev,
-			text: `← Previous Posts`,
+			text: `← Previous posts`,
 		},
 	}),
 	...(page.url.next && {
 		nextUrl: {
 			url: page.url.next,
-			text: `Next Posts →`,
+			text: `Next posts →`,
 		},
 	}),
 };

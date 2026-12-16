@@ -1,16 +1,27 @@
 ---
 import PageLayout from "@/layouts/Base";
+import PageBanner from "@/components/PageBanner";
+import gearPainting from "../../public/gear-painting.jpeg";
+import ArmchairIcon from "remixicon/icons/Others/armchair-line.svg";
+import RulerIcon from "remixicon/icons/Design/ruler-2-line.svg";
+import ComputerIcon from "remixicon/icons/Device/computer-line.svg";
+import MacbookIcon from "remixicon/icons/Device/macbook-line.svg";
+import KeyboardIcon from "remixicon/icons/Device/keyboard-line.svg";
+import MouseIcon from "remixicon/icons/Device/mouse-line.svg";
+import CameraIcon from "remixicon/icons/Media/camera-line.svg";
+import SpeakerIcon from "remixicon/icons/Media/speaker-line.svg";
+import HeadphoneIcon from "remixicon/icons/Media/headphone-line.svg";
 
 const gear = [
-	{ category: "Chair", name: "Steelcase Leap 2", emoji: "🪑" },
-	{ category: "Desk", name: "Omnidesk", emoji: "📐" },
-	{ category: "Monitor", name: "Apple Studio Display", emoji: "🖥️" },
-	{ category: "Laptop", name: "M1 Macbook Pro 14", emoji: "💻" },
-	{ category: "Keyboard", name: "Logitech MK950", emoji: "⌨️" },
-	{ category: "Mouse", name: "Logitech MX Master 3", emoji: "🖱️" },
-	{ category: "Camera", name: "Sony A7C | G Master Lenses", emoji: "📷" },
-	{ category: "Speakers", name: "PreSonus Eris Studio 5", emoji: "🔊" },
-	{ category: "Headphones", name: "Sennheiser HD650", emoji: "🎧" },
+	{ category: "Chair", name: "Steelcase Leap 2", Icon: ArmchairIcon },
+	{ category: "Desk", name: "Omnidesk", Icon: RulerIcon },
+	{ category: "Monitor", name: "Apple Studio Display", Icon: ComputerIcon },
+	{ category: "Laptop", name: "M1 Macbook Pro 14", Icon: MacbookIcon },
+	{ category: "Keyboard", name: "Logitech MK950", Icon: KeyboardIcon },
+	{ category: "Mouse", name: "Logitech MX Master 3", Icon: MouseIcon },
+	{ category: "Camera", name: "Sony A7C | G Master Lenses", Icon: CameraIcon },
+	{ category: "Speakers", name: "PreSonus Eris Studio 5", Icon: SpeakerIcon },
+	{ category: "Headphones", name: "Sennheiser HD650", Icon: HeadphoneIcon },
 ];
 ---
 
@@ -18,39 +29,29 @@ const gear = [
   meta={{
     title: "Gear",
     description:
-      "Explore the gear that enhances my productivity and creativity.",
+      "The desk, computer, camera and audio gear I use every day",
   }}
 >
-  <h1 class="sr-only">Gear</h1>
+  <PageBanner image={gearPainting} title="Gear" />
 
-  <section
-    class="max-w-4xl mx-auto grid gap-4 sm:gap-6 sm:grid-cols-2 md:grid-cols-3 mt-6"
+  <ul
+    class="divide-y divide-neutral-900/10 rounded-2xl border border-neutral-900/10 bg-neutral-50 dark:divide-white/10 dark:border-white/10 dark:bg-neutral-900/60"
   >
     {
       gear.map((item) => (
-        <div
-          class:list={[
-            "rounded-xl border border-t-4 p-6 text-center shadow-sm",
-            "border-neutral-200 border-t-neutral-300 bg-neutral-50 dark:border-neutral-800 dark:border-t-neutral-700 dark:bg-neutral-900/40",
-          ]}
-        >
-          <div
-            class:list={[
-              "mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full text-3xl grayscale",
-              "bg-neutral-200 dark:bg-neutral-800",
-            ]}
+        <li class="flex items-center gap-4 px-6 py-4">
+          <span
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400"
             aria-hidden="true"
           >
-            {item.emoji}
-          </div>
-          <p class="mb-1 text-xs font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-500">
+            <item.Icon class="h-5 w-5" />
+          </span>
+          <span class="w-24 shrink-0 text-sm text-neutral-500 dark:text-neutral-400 sm:w-28">
             {item.category}
-          </p>
-          <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-300">
-            {item.name}
-          </h3>
-        </div>
+          </span>
+          <span class="font-medium text-neutral-900 dark:text-neutral-100">{item.name}</span>
+        </li>
       ))
     }
-  </section>
+  </ul>
 </PageLayout>
