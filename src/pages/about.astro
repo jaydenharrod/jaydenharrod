@@ -35,9 +35,6 @@ const cv = [
 
 const creatorFor = ["Microsoft", "Lenovo", "YouTube"];
 
-const cardStyle =
-	"rounded-2xl border border-neutral-900/10 bg-neutral-50 p-6 sm:p-8 dark:border-white/10 dark:bg-neutral-900/60";
-
 const photos = [
 	{ src: backpack, alt: "Green backpack on a wooden bench above an alpine meadow" },
 	{ src: climbing, alt: "Jayden scrambling up a rocky coastal headland" },
@@ -51,10 +48,10 @@ const photos = [
     title="About"
   />
 
-  <section class="mx-auto max-w-4xl space-y-6">
-    <div class={cardStyle}>
+  <div class="mx-auto max-w-4xl space-y-6">
+    <section class="card p-6 sm:p-8">
       <h2 class="title mb-4 text-2xl">Background</h2>
-      <div class="max-w-prose space-y-4 text-neutral-600 dark:text-neutral-400">
+      <div class="max-w-prose space-y-4 text-fg-2">
         <p>
           I’ve worked across healthtech, fintech, insurtech, marketplaces and
           startups. I’ve led transformations from outsourced to in-house, and
@@ -76,9 +73,9 @@ const photos = [
           innovation and only recommend what’s valuable.
         </p>
       </div>
-    </div>
+    </section>
 
-    <div class={cardStyle}>
+    <section class="card p-6 sm:p-8">
       <h2 class="title mb-6 text-2xl">CV</h2>
 
       <ol class="relative ms-2 space-y-6 border-s border-dashed border-accent">
@@ -93,7 +90,7 @@ const photos = [
               />
               <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h3 class="text-lg font-medium text-neutral-900 dark:text-neutral-100">
+                  <h3 class="text-lg font-medium text-fg">
                     <a class="cactus-link" target="_blank" rel="noopener" href={item.href}>
                       {item.company}
                     </a>
@@ -101,12 +98,12 @@ const photos = [
                       <span class="ms-2 align-middle text-sm font-normal text-accent">Now</span>
                     )}
                   </h3>
-                  <p class="text-sm text-neutral-600 dark:text-neutral-400">
+                  <p class="text-sm text-fg-2">
                     {item.role}
                   </p>
                 </div>
                 {item.tech.length > 0 && (
-                  <ul class="flex items-center gap-2 text-neutral-500 dark:text-neutral-400">
+                  <ul class="flex items-center gap-2 text-fg-3">
                     {item.tech.map(({ name, Icon }) => (
                       <li title={name}>
                         <Icon class="h-5 w-5" aria-label={name} />
@@ -122,13 +119,13 @@ const photos = [
           <span
             class="absolute -start-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-neutral-50 bg-neutral-300 dark:border-neutral-900 dark:bg-neutral-600"
           />
-          <h3 class="text-lg font-medium text-neutral-900 dark:text-neutral-100">
+          <h3 class="text-lg font-medium text-fg">
             Content creator
           </h3>
           <ul class="mt-2 flex flex-wrap gap-2">
             {
               creatorFor.map((name) => (
-                <li class="rounded-md border border-neutral-900/10 px-2 py-0.5 text-sm text-neutral-600 dark:border-white/10 dark:text-neutral-400">
+                <li class="rounded-md border border-hairline px-2 py-0.5 text-sm text-fg-2">
                   {name}
                 </li>
               ))
@@ -136,15 +133,15 @@ const photos = [
           </ul>
         </li>
       </ol>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <ul class="mx-auto mt-12 grid max-w-2xl grid-cols-3 gap-4 pb-12">
     {
       photos.map((photo) => (
-        <li class="rounded-xl border border-neutral-900/10 bg-neutral-50 p-2 shadow-sm dark:border-white/10 dark:bg-neutral-900">
+        <li class="rounded-xl border border-hairline bg-neutral-50 p-2 shadow-sm dark:bg-neutral-900">
           <Image
-            class="aspect-square h-full w-full rounded object-cover"
+            class="h-full w-full rounded object-cover"
             src={photo.src}
             alt={photo.alt}
           />

@@ -12,33 +12,24 @@
     "format": "biome format --write src/**/*"
   },
   "devDependencies": {
-    "@astrojs/mdx": "^8.1.6",
     "@astrojs/sitemap": "^3.7.7",
     "@eslint/js": "^10.0.0",
-    "@resvg/resvg-js": "^2.6.2",
-    "@tailwindcss/aspect-ratio": "^0.4.2",
-    "@tailwindcss/typography": "^0.5.19",
     "autoprefixer": "^10.4.22",
     "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
     "globals": "^17.0.0",
     "postcss": "^8.5.6",
-    "remark-unwrap-images": "^3.0.1",
     "tailwindcss": "^3.4.18",
     "typescript-eslint": "^8.75.0"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/markdown-remark": "^7.3.10",
-    "@astrojs/rss": "^4.0.20",
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
     "@biomejs/biome": "^1.9.4",
     "astro": "^7.4.14",
     "remixicon": "^4.9.1",
-    "satori": "^0.64.3",
-    "satori-html": "^0.3.2",
     "sharp": "^0.35.6",
     "simple-icons-astro": "^16.1.0",
     "typescript": "^5.9.3"

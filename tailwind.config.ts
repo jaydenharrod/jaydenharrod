@@ -27,7 +27,6 @@ export default {
 	content: ["./src/**/*.{astro,html,js,jsx,md,svelte,ts,tsx,vue}"],
 	darkMode: "class",
 	corePlugins: {
-		aspectRatio: false,
 		touchAction: false,
 		ringOffsetWidth: false,
 		ringOffsetColor: false,
@@ -42,12 +41,18 @@ export default {
 				neutral: warm,
 				gray: warm,
 				zinc: warm,
+				fg: {
+					DEFAULT: "var(--fg)",
+					2: "var(--fg-2)",
+					3: "var(--fg-3)",
+				},
+				raised: "var(--raised)",
+				hairline: "var(--hairline)",
 				bgColor: "var(--theme-bg)",
 				textColor: "var(--theme-text)",
 				link: "var(--theme-link)",
 				accent: "var(--theme-accent)",
 				"accent-2": "var(--theme-accent-2)",
-				quote: "hsl(var(--theme-quote) / <alpha-value>)",
 			},
 			fontFamily: {
 				sans: ["Instrument Sans Variable", "ui-sans-serif", "system-ui", ...fontFamily.sans],
@@ -61,67 +66,9 @@ export default {
 			transitionDuration: {
 				DEFAULT: "150ms",
 			},
-			typography: (theme: (arg: string) => unknown[]) => ({
-				cactus: {
-					css: {
-						"--tw-prose-body": "var(--theme-text)",
-						"--tw-prose-headings": "var(--theme-accent-2)",
-						"--tw-prose-links": "var(--theme-text)",
-						"--tw-prose-bold": "var(--theme-text)",
-						"--tw-prose-bullets": "var(--theme-text)",
-						"--tw-prose-quotes": "var(--theme-quote)",
-						"--tw-prose-code": "var(--theme-text)",
-						"--tw-prose-hr": "0.5px dashed #666",
-						"--tw-prose-th-borders": "#666",
-					},
-				},
-				DEFAULT: {
-					css: {
-						a: {
-							"@apply cactus-link no-underline": "",
-						},
-						strong: {
-							fontWeight: "600",
-						},
-						code: {
-							border: "1px dotted #666",
-							borderRadius: "2px",
-						},
-						blockquote: {
-							borderLeftWidth: "none",
-						},
-						hr: {
-							borderTopStyle: "dashed",
-						},
-						thead: {
-							borderBottomWidth: "none",
-						},
-						"thead th": {
-							fontWeight: "600",
-							borderBottom: "1px dashed #666",
-						},
-						"tbody tr": {
-							borderBottomWidth: "none",
-						},
-						tfoot: {
-							borderTop: "1px dashed #666",
-						},
-					},
-				},
-				sm: {
-					css: {
-						code: {
-							fontSize: theme("fontSize.sm")[0],
-							fontWeight: "400",
-						},
-					},
-				},
-			}),
 		},
 	},
 	plugins: [
-		require("@tailwindcss/typography"),
-		require("@tailwindcss/aspect-ratio"),
 		plugin(({ addComponents }) => {
 			addComponents({
 				".cactus-link": {
@@ -136,10 +83,6 @@ export default {
 				".title": {
 					"@apply text-3xl font-medium text-accent-2 mb-1": {},
 				},
-				".text": {
-					"@apply mb-8 text-lg": {},
-				},
-
 			});
 		}),
 	],

@@ -7,13 +7,12 @@ const url = new URL(Astro.request.url);
 ---
 
 <script>
-  import { toggleClass } from "@/utils";
   let headerEl: HTMLElement;
   let menuButtonEl: HTMLButtonElement;
   let menuOpen = false;
 
   function toggleMobileMenu() {
-    toggleClass(headerEl, "menu-open");
+    headerEl.classList.toggle("menu-open");
     menuOpen = !menuOpen;
     menuButtonEl.setAttribute("aria-expanded", menuOpen.toString());
   }
@@ -59,14 +58,14 @@ const url = new URL(Astro.request.url);
   <ThemeToggle />
   <nav
     id="navigation-menu"
-    class="absolute inset-x-4 top-16 hidden flex-col items-start gap-y-1 rounded-xl border border-neutral-900/10 bg-[--theme-menu-bg] py-2 text-xl shadow-[0_8px_24px_rgba(0,0,0,0.06)] group-[.menu-open]:z-50 group-[.menu-open]:flex dark:border-white/10 sm:static sm:z-auto sm:flex sm:flex-row sm:items-center sm:gap-x-8 sm:rounded-none sm:border-0 sm:bg-transparent sm:py-0 sm:text-base sm:shadow-none"
+    class="absolute inset-x-4 top-16 hidden flex-col items-start gap-y-1 rounded-xl border border-hairline bg-[--theme-menu-bg] py-2 text-xl shadow-[0_8px_24px_rgba(0,0,0,0.06)] group-[.menu-open]:z-50 group-[.menu-open]:flex sm:static sm:z-auto sm:flex sm:flex-row sm:items-center sm:gap-x-8 sm:rounded-none sm:border-0 sm:bg-transparent sm:py-0 sm:text-base sm:shadow-none"
     aria-label="Main menu"
   >
     {
       MENU_LINKS.map((link) => (
         <a
           href={link.path}
-          class="w-full px-6 py-4 leading-none text-neutral-600 no-underline underline-offset-8 decoration-2 decoration-accent transition-colors hover:text-neutral-900 aria-[current=page]:text-neutral-900 aria-[current=page]:underline dark:text-neutral-400 dark:hover:text-neutral-100 dark:aria-[current=page]:text-neutral-100 sm:w-auto sm:px-0 sm:py-0"
+          class="w-full px-6 py-4 leading-none text-fg-2 no-underline underline-offset-8 decoration-2 decoration-accent transition-colors hover:text-fg aria-[current=page]:text-fg aria-[current=page]:underline sm:w-auto sm:px-0 sm:py-0"
           aria-current={url.pathname === link.path ? "page" : false}
           data-astro-prefetch
         >

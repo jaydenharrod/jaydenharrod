@@ -8,10 +8,6 @@ export const MENU_LINKS = [
 		path: "/about/",
 	},
 	{
-		title: "Studies",
-		path: "/studies/",
-	},
-	{
 		title: "Gear",
 		path: "/gear/",
 	},

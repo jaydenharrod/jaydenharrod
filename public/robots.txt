@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jaydenharrod.com/sitemap-index.xml
+Sitemap: https://www.jaydenharrod.com/sitemap-index.xml

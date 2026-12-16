@@ -17,8 +17,6 @@ const {
 		title,
 		brandFirst,
 		description = siteConfig.description,
-		ogImage,
-		articleDate,
 	},
 } = Astro.props;
 ---
@@ -29,8 +27,6 @@ const {
       title={title}
       brandFirst={brandFirst}
       description={description}
-      ogImage={ogImage}
-      articleDate={articleDate}
     />
     <ClientRouter />
   </head>

@@ -34,24 +34,22 @@ const gear = [
 >
   <PageBanner image={gearPainting} title="Gear" />
 
-  <ul
-    class="divide-y divide-neutral-900/10 rounded-2xl border border-neutral-900/10 bg-neutral-50 dark:divide-white/10 dark:border-white/10 dark:bg-neutral-900/60"
-  >
+  <dl class="card divide-y divide-hairline">
     {
-      gear.map((item) => (
-        <li class="flex items-center gap-4 px-6 py-4">
-          <span
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400"
-            aria-hidden="true"
-          >
-            <item.Icon class="h-5 w-5" />
-          </span>
-          <span class="w-24 shrink-0 text-sm text-neutral-500 dark:text-neutral-400 sm:w-28">
-            {item.category}
-          </span>
-          <span class="font-medium text-neutral-900 dark:text-neutral-100">{item.name}</span>
-        </li>
+      gear.map(({ category, name, Icon }) => (
+        <div class="flex items-center gap-4 px-6 py-4">
+          <dt class="flex shrink-0 items-center gap-4 text-sm text-fg-3">
+            <span
+              class="flex h-10 w-10 items-center justify-center rounded-lg bg-raised text-fg-2"
+              aria-hidden="true"
+            >
+              <Icon class="h-5 w-5" />
+            </span>
+            <span class="w-24 sm:w-28">{category}</span>
+          </dt>
+          <dd class="font-medium text-fg">{name}</dd>
+        </div>
       ))
     }
-  </ul>
+  </dl>
 </PageLayout>

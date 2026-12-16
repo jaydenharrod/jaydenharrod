@@ -1,5 +1,8 @@
 ---
 import PageLayout from "@/layouts/Base";
+import IconList from "@/components/IconList";
+import { SOCIAL_LINKS } from "@/data/constants";
+import { siteConfig } from "@/site-config";
 import SeedlingIcon from "remixicon/icons/Others/seedling-line.svg";
 import StackIcon from "remixicon/icons/Business/stack-line.svg";
 import BuildingIcon from "remixicon/icons/Buildings/building-2-line.svg";
@@ -29,12 +32,12 @@ import benProfile from "../../public/ben.png";
 
 const logos = [
 	// height evens out how much empty space each logo file has around it
-	{ src: hipagesLogo.src, alt: "hipages", invert: true },
-	{ src: covidenceLogo.src, alt: "Covidence", invert: true },
-	{ src: betmakersLogo.src, alt: "BetMakers", invert: true },
-	{ src: camplifyLogo.src, alt: "Camplify", invert: true },
-	{ src: digivizerLogo.src, alt: "Digivizer", invert: false },
-	{ src: allieLogo.src, alt: "Allie", invert: true, height: "h-8" },
+	{ src: hipagesLogo, alt: "hipages", invert: true },
+	{ src: covidenceLogo, alt: "Covidence", invert: true },
+	{ src: betmakersLogo, alt: "BetMakers", invert: true },
+	{ src: camplifyLogo, alt: "Camplify", invert: true },
+	{ src: digivizerLogo, alt: "Digivizer", invert: false },
+	{ src: allieLogo, alt: "Allie", invert: true, height: "h-8" },
 ];
 
 const testimonials = [
@@ -90,7 +93,7 @@ const moreResults = [
 
 const methodSteps = [
 	{
-		title: "Coffee chat",
+		title: "Chat",
 		body: "Learn about you, your goals and your business",
 	},
 	{
@@ -118,27 +121,45 @@ const primaryButton =
 	"inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-lg font-medium bg-neutral-900 text-neutral-50 shadow-sm transition-[background-color,transform] hover:bg-neutral-700 active:scale-[0.98] dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white";
 
 // Hero buttons sit on the darkened painting in both themes: a light primary
-// and a translucent secondary, like text on the About and Studies banners
+// and a translucent secondary, like text on the About and Gear banners
 const heroPrimaryButton =
 	"inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-lg font-medium bg-neutral-50 text-neutral-900 shadow-sm transition-[background-color,transform] hover:bg-white active:scale-[0.98]";
 
 const heroSecondaryButton =
 	"inline-flex items-center gap-2 rounded-lg border border-white/30 bg-neutral-950/30 px-5 py-3 font-medium text-neutral-50 transition-[background-color,transform] hover:bg-neutral-950/45 active:scale-[0.98]";
 
-const sectionHeading = "text-3xl font-medium text-neutral-900 dark:text-neutral-100";
+const sectionHeading = "text-3xl font-medium text-fg";
+
+// Tells search engines who the site is about
+const person = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: siteConfig.name,
+	url: Astro.site?.href,
+	image: new URL(profile.src, Astro.site).href,
+	jobTitle: "Fractional CTO",
+	sameAs: [
+		"https://ctodirectory.com/profile/jayden-harrod",
+		SOCIAL_LINKS.linkedin,
+		SOCIAL_LINKS.github,
+		SOCIAL_LINKS.youtube,
+	],
+};
 ---
 
 <PageLayout
   meta={{
-    title: "Fractional CTO for Aussie companies",
+    title: "Fractional CTO",
     brandFirst: true,
     description:
       "Fractional CTO for Aussie companies: the audit, the takeover, the fix and the hand-off.",
   }}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(person)} />
+
   <section id="hero" class="pb-12">
     <div
-      class="relative overflow-hidden rounded-2xl border border-neutral-900/10 dark:border-white/10"
+      class="relative overflow-hidden rounded-2xl border border-hairline"
     >
       <Image
         src={heroPainting}
@@ -156,17 +177,19 @@ const sectionHeading = "text-3xl font-medium text-neutral-900 dark:text-neutral-
 
       <div class="relative px-6 pt-16 pb-44 text-center sm:pt-20 sm:pb-64">
         <h1
-          class="font-serif text-[2.5rem] sm:text-6xl leading-[1.05] tracking-[-0.02em] text-neutral-50 mb-10"
+          class="font-serif text-[2.5rem] sm:text-6xl leading-[1.05] tracking-[-0.02em] text-neutral-50 mb-4"
         >
-          Fractional CTO for<br />
-          <span class="whitespace-nowrap">Aussie companies</span>
+          Fractional CTO
         </h1>
+        <p class="mb-10 text-lg text-neutral-200 sm:text-xl">
+          Building AI-Native Engineering Organisations
+        </p>
         <div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href={calendarLink} class={heroPrimaryButton}>
-            Book a coffee chat
+          <a href={calendarLink} target="_blank" rel="noopener" class={heroPrimaryButton}>
+            Book a chat
             <ArrowRightIcon class="h-5 w-5" aria-hidden="true" />
           </a>
-          <a href="https://ctodirectory.com/profile/jayden-harrod" class={heroSecondaryButton}>
+          <a href="https://ctodirectory.com/profile/jayden-harrod" target="_blank" rel="noopener" class={heroSecondaryButton}>
             Find me on the CTO Directory
             <ArrowRightUpIcon class="h-4 w-4" aria-hidden="true" />
           </a>
@@ -176,14 +199,15 @@ const sectionHeading = "text-3xl font-medium text-neutral-900 dark:text-neutral-
 
     <div
       id="positioning"
-      class="relative mx-4 -mt-16 flex flex-col items-center gap-6 rounded-2xl border border-neutral-900/10 bg-neutral-50 p-6 text-center shadow-[0_8px_24px_rgba(0,0,0,0.06)] sm:mx-12 sm:flex-row sm:text-left dark:border-white/10 dark:bg-neutral-900"
+      class="relative mx-4 -mt-16 flex flex-col items-center gap-6 rounded-2xl border border-hairline bg-neutral-50 p-6 text-center shadow-[0_8px_24px_rgba(0,0,0,0.06)] sm:mx-12 sm:flex-row sm:text-left dark:bg-neutral-900"
     >
-      <img
-        class="h-24 w-24 shrink-0 rounded-lg object-cover"
-        src={profile.src}
+      <Image
+        src={profile}
         alt="Jayden Harrod"
+        width={192}
+        class="h-24 w-24 shrink-0 rounded-lg object-cover"
       />
-      <p class="text-neutral-600 dark:text-neutral-400">
+      <p class="text-fg-2">
         I’ve led technology across healthtech, fintech, insurtech and
         marketplaces, from founding teams to global squads. Working
         fractionally lets me help more companies and stay current on AI, so I
@@ -198,7 +222,7 @@ const sectionHeading = "text-3xl font-medium text-neutral-900 dark:text-neutral-
       {
         logos.map((logo) => (
           <li class="flex justify-center">
-            <img
+            <Image
               src={logo.src}
               alt={logo.alt}
               class:list={[
@@ -220,7 +244,7 @@ const sectionHeading = "text-3xl font-medium text-neutral-900 dark:text-neutral-
     <div class="grid items-center gap-10 text-left md:grid-cols-2 md:gap-14">
       <div>
         <h2 class="mb-4 text-3xl font-medium text-neutral-50">
-          Your partnered technology team
+          Your kind technology partner
         </h2>
         <p class="text-lg text-neutral-300">
           Commercially minded, security-focused technology leadership without
@@ -263,11 +287,11 @@ const sectionHeading = "text-3xl font-medium text-neutral-900 dark:text-neutral-
                 aria-hidden="true"
               />
             )}
-            <h3 class="mb-1 text-xl font-medium text-neutral-900 dark:text-neutral-100">
+            <h3 class="mb-1 text-xl font-medium text-fg">
               <span class="sr-only">Step {i + 1}: </span>
               {step.title}
             </h3>
-            <p class="text-neutral-600 dark:text-neutral-400">{step.body}</p>
+            <p class="text-fg-2">{step.body}</p>
           </li>
         ))
       }
@@ -276,57 +300,27 @@ const sectionHeading = "text-3xl font-medium text-neutral-900 dark:text-neutral-
 
   <section id="who-its-for" class="py-12">
     <h2 class:list={[sectionHeading, "mb-4"]}>Who this is for</h2>
-    <p class="mb-8 max-w-xl text-lg text-neutral-600 dark:text-neutral-400">
+    <p class="mb-8 max-w-xl text-lg text-fg-2">
       {whoSummary}
     </p>
-    <ul class="grid gap-x-12 gap-y-8 sm:grid-cols-2">
-      {
-        whoItems.map(({ Icon, title, body }) => (
-          <li class="flex gap-4">
-            <Icon
-              class="mt-0.5 h-5 w-5 shrink-0 text-neutral-500 dark:text-neutral-400"
-              aria-hidden="true"
-            />
-            <div>
-              <h3 class="font-medium text-neutral-900 dark:text-neutral-100">{title}</h3>
-              <p class="mt-1 text-neutral-600 dark:text-neutral-400">{body}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
+    <IconList items={whoItems} />
   </section>
 
   <section id="how-its-done" class="py-12">
     <h2 class:list={[sectionHeading, "mb-8"]}>How it’s done</h2>
-    <ul class="grid gap-x-12 gap-y-8 sm:grid-cols-2">
-      {
-        howItems.map(({ Icon, title, body }) => (
-          <li class="flex gap-4">
-            <Icon
-              class="mt-0.5 h-5 w-5 shrink-0 text-neutral-500 dark:text-neutral-400"
-              aria-hidden="true"
-            />
-            <div>
-              <h3 class="font-medium text-neutral-900 dark:text-neutral-100">{title}</h3>
-              <p class="mt-1 text-neutral-600 dark:text-neutral-400">{body}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
+    <IconList items={howItems} />
   </section>
 
   <section id="results" class="py-12">
     <h2 class:list={[sectionHeading, "mb-8"]}>Results</h2>
     <dl
-      class="grid gap-px overflow-hidden rounded-2xl border border-neutral-900/10 bg-neutral-900/10 sm:grid-cols-2 dark:border-white/10 dark:bg-white/10"
+      class="grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline sm:grid-cols-2"
     >
       {
         headlineResults.map((result) => (
           <div class="flex flex-col-reverse bg-neutral-50 p-6 dark:bg-neutral-900">
-            <dt class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">{result.label}</dt>
-            <dd class="font-serif text-4xl leading-none text-neutral-900 [font-variant-numeric:tabular-nums] sm:text-5xl dark:text-neutral-100">
+            <dt class="mt-2 text-sm text-fg-2">{result.label}</dt>
+            <dd class="font-serif text-4xl leading-none text-fg [font-variant-numeric:tabular-nums] sm:text-5xl">
               {result.figure}
             </dd>
           </div>
@@ -336,9 +330,9 @@ const sectionHeading = "text-3xl font-medium text-neutral-900 dark:text-neutral-
     <ul class="mt-8 space-y-3">
       {
         moreResults.map((result) => (
-          <li class="flex gap-3 text-neutral-600 dark:text-neutral-400">
+          <li class="flex gap-3 text-fg-2">
             <CheckIcon
-              class="mt-0.5 h-5 w-5 shrink-0 text-neutral-500 dark:text-neutral-400"
+              class="mt-0.5 h-5 w-5 shrink-0 text-fg-3"
               aria-hidden="true"
             />
             {result}
@@ -350,7 +344,7 @@ const sectionHeading = "text-3xl font-medium text-neutral-900 dark:text-neutral-
 
   <section id="proof" class="py-12">
     <h2 class:list={[sectionHeading, "mb-8"]}>What clients say</h2>
-    <div class="divide-y divide-neutral-900/10 dark:divide-white/10">
+    <div class="divide-y divide-hairline">
       {
         testimonials.map((testimonial) => (
           <figure class="py-10 first:pt-0 last:pb-0">
@@ -358,18 +352,15 @@ const sectionHeading = "text-3xl font-medium text-neutral-900 dark:text-neutral-
               <p>“{testimonial.text}”</p>
             </blockquote>
             <figcaption class="mt-6 flex items-center gap-4">
-              <img
-                src={testimonial.image.src}
+              <Image
+                src={testimonial.image}
                 alt=""
+                width={96}
                 class="h-12 w-12 rounded-full object-cover"
               />
               <div>
-                <div class="font-medium text-neutral-900 dark:text-neutral-100">
-                  {testimonial.name}
-                </div>
-                <div class="text-sm text-neutral-500 dark:text-neutral-400">
-                  {testimonial.title}
-                </div>
+                <p class="font-medium text-fg">{testimonial.name}</p>
+                <p class="text-sm text-fg-3">{testimonial.title}</p>
               </div>
             </figcaption>
           </figure>
@@ -379,12 +370,12 @@ const sectionHeading = "text-3xl font-medium text-neutral-900 dark:text-neutral-
   </section>
 
   <section id="cta" class="py-24 text-center">
-    <h2 class:list={[sectionHeading, "mb-4"]}>Start with a coffee chat</h2>
-    <p class="mb-8 text-lg text-neutral-600 dark:text-neutral-400">
+    <h2 class:list={[sectionHeading, "mb-4"]}>Start with a chat</h2>
+    <p class="mb-8 text-lg text-fg-2">
       All discussions are free until we agree on the best plan for you
     </p>
-    <a href={calendarLink} class={primaryButton}>
-      Book a coffee chat
+    <a href={calendarLink} target="_blank" rel="noopener" class={primaryButton}>
+      Book a chat
       <ArrowRightIcon class="h-5 w-5" aria-hidden="true" />
     </a>
   </section>

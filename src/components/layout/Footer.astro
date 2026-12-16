@@ -1,19 +1,28 @@
 ---
-import SocialList from "../SocialList.astro";
+import { SOCIAL_LINKS } from "@/data/constants";
 
-const currentYear = new Date().getFullYear();
+const socials = [
+	{ label: "LinkedIn", href: SOCIAL_LINKS.linkedin },
+	{ label: "YouTube", href: SOCIAL_LINKS.youtube },
+	{ label: "GitHub", href: SOCIAL_LINKS.github },
+];
 ---
 
 <footer
-  class="mt-auto pb-6 flex w-full max-w-3xl flex-col items-center justify-center gap-y-2 pt-14 text-center align-top text-sm text-gray-500 dark:text-gray-400 sm:flex-row sm:items-start sm:justify-between"
+  class="flex flex-col items-center gap-y-2 pt-14 pb-6 text-center text-sm text-fg-3 sm:flex-row sm:items-start sm:justify-between"
 >
   <nav aria-label="Social links">
-    <SocialList />
+    <ul class="flex gap-x-4">
+      {
+        socials.map(({ label, href }) => (
+          <li>
+            <a class="cactus-link sm:hover:text-link" href={href} target="_blank" rel="noopener noreferrer">
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </nav>
-  <div>
-    &copy; {currentYear}
-    <a class="h-card no-underline hover:underline" href="https://jayden.gg"
-      >Jayden Harrod</a
-    >
-  </div>
+  <p>&copy; {new Date().getFullYear()} <span class="h-card">Jayden Harrod</span></p>
 </footer>

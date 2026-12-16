@@ -11,7 +11,12 @@
 		--theme-accent: #806143;
 		--theme-accent-2: #1c1b19;
 		--theme-menu-bg: #fdfbf7;
-		--theme-quote: 29deg 32% 38%;
+		/* Semantic roles, so markup needs one class instead of a light/dark pair */
+		--fg: #1c1b19; /* primary text, warm 900 */
+		--fg-2: #58544f; /* secondary text, warm 600 */
+		--fg-3: #716d67; /* muted text and icons, warm 500 */
+		--raised: #f4efe6; /* icon tiles, warm 100 */
+		--hairline: rgb(28 27 25 / 0.1);
 	}
 
 	:root.dark {
@@ -23,7 +28,11 @@
 		--theme-accent: #d9b58c;
 		--theme-accent-2: #efe9de;
 		--theme-menu-bg: rgb(28 26 24 / 0.96);
-		--theme-quote: 32deg 50% 70%;
+		--fg: #f4efe6; /* warm 100 */
+		--fg-2: #a39e96; /* warm 400 */
+		--fg-3: #a39e96; /* warm 400 */
+		--raised: #2a2826; /* warm 800 */
+		--hairline: rgb(255 255 255 / 0.1);
 	}
 
 	html {
@@ -41,5 +50,12 @@
 }
 
 @tailwind components;
+
+@layer components {
+	/* The site's one surface: hairline border on a lifted warm panel */
+	.card {
+		@apply rounded-2xl border border-hairline bg-neutral-50 dark:bg-neutral-900/60;
+	}
+}
 
 @tailwind utilities;

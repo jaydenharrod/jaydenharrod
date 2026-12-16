@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/blog/:path*", "destination": "/", "statusCode": 301 },
+    { "source": "/tags/:path*", "destination": "/", "statusCode": 301 },
+    { "source": "/rss.xml", "destination": "/", "statusCode": 301 },
+    { "source": "/studies/:path*", "destination": "/", "statusCode": 302 },
+    { "source": "/projects/:path*", "destination": "/", "statusCode": 302 }
+  ]
+}
